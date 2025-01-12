@@ -3,9 +3,7 @@ If you want to share your regex here, please fire an issue with the 'share regex
 # FRANCE Metropole
 - [A short and easy to read regex for France Metropole](https://github.com/aj3423/SpamBlocker/issues/238) *(by @JEAYNE)*
 
-    - ```
     - ^(?:33|0)?(?:162|163|270|271|377|378|424|425|568|569|948|949)\d{6}$
-    - ```
 
 # France
 - [Blocage Démarchage](https://github.com/aj3423/SpamBlocker/issues/226) *(by @hayvan96)*
