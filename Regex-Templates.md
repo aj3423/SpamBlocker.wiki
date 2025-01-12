@@ -6,7 +6,7 @@ If you want to share your regex here, please fire an issue with the 'share regex
     - ^(?:33|0)?(?:162|163|270|271|377|378|424|425|568|569|948|949)\d{6}$
 
 # FRANCE d'Outre-mer
-- [A short and easy to read regexp for France  DOM-TOM](https://github.com/aj3423/SpamBlocker/issues/239) *(by @JEAYNE)*
+- [A short and easy to read regex for France  DOM-TOM](https://github.com/aj3423/SpamBlocker/issues/239) *(by @JEAYNE)*
 
     - ^(?:33|0)?(?:9475|9476|9477|9478|9479)\d{5}$
 
