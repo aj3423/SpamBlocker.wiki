@@ -3,7 +3,6 @@ If you want to share your regex or workflow here, please fire an issue with the 
 # FRANCE Metropole
 - [A short and easy to read regex for France Metropole](https://github.com/aj3423/SpamBlocker/issues/238) *(by @JEAYNE)*
 
-    - ### The regex
     - ^(?:33|0)?(?:162|163|270|271|377|378|424|425|568|569|948|949)\d{6}$
 
 # FRANCE d'Outre-mer
