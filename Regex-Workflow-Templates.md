@@ -9,15 +9,11 @@ If you want to share your regex or workflow here, please fire an issue with the 
 # FRANCE d'Outre-mer
 - [A short and easy to read regex for France  DOM-TOM](https://github.com/aj3423/SpamBlocker/issues/239) *(by @JEAYNE)*
 
-    - ### The regex
-    - 
     - ^(?:33|0)?(?:9475|9476|9477|9478|9479)\d{5}$
 
 # France
 - [Blocage Démarchage](https://github.com/aj3423/SpamBlocker/issues/226) *(by @hayvan96)*
 
-    - ### The regex
-    - 
     - (?:33)?(1(?:62|63)|2(?:70|71)|3(?:77|78)|4(?:24|25)|5(?:68|69)|9(?:48|49))\d{6}
 
 # TestCountry
