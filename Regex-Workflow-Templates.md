@@ -1,4 +1,4 @@
-If you want to share your regex or workflow here, please fire an issue with the label `share regex/workflow`.
+If you'd like to share your regex or workflow here, please create an issue labeled `share regex/workflow`, see [this guide](https://github.com/aj3423/SpamBlocker/issues/249) for instructions.
 
 ### FRANCE Metropole
 - [A short and easy to read regex for France Metropole](https://github.com/aj3423/SpamBlocker/issues/238) *(by @JEAYNE)*
@@ -22,11 +22,11 @@ If you want to share your regex or workflow here, please fire an issue with the 
 ``````
 
 ### TestCountry
-- [Test numbers](https://github.com/aj3423/SpamBlocker/issues/247) *(by @aj3423)*
+- [Test numbers](https://github.com/aj3423/SpamBlocker/issues/250) *(by @aj3423)*
 
 ``````
 {
-  "a a": "bb",
-  "cc":123
+  "aa": "bb",
+  "cc": 123
 }
 ``````
