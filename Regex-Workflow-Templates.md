@@ -15,6 +15,45 @@ If you'd like to share your regex or workflow here, please create an issue label
 ``````
 
 ### France
+- [SIA request workflow (script)](https://github.com/aj3423/SpamBlocker/issues/265) *(by @hayvan96)*
+
+``````
+{
+    "id": 1,
+    "desc": "SIA France",
+    "actions": [
+        {
+            "type": "ParseIncomingNumber",
+            "numberFilter": "^(?:33:0)?\d{9}$"
+        },
+        {
+            "type": "HttpDownload",
+            "method": 0,
+            "url": "https://www.doisjerepondre.fr/numero-de-telephone/0{domestic}",
+            "header": "",
+            "body": ""
+        },
+        {
+            "type": "ParseQueryResult",
+            "negativeSig": "\\dx négative",
+            "negativeFlags": 5,
+            "positiveSig": "",
+            "positiveFlags": 5,
+            "categorySig": "NéGATIVE ([A-Z]+)",
+            "categoryFlags": 1029
+        },
+        {
+            "type": "FilterSpamResult"
+        },
+        {
+            "type": "ImportToSpamDB",
+            "importReason": "Manually"
+        }
+    ],
+    "enabled": true
+}
+``````
+
 - [Blocage Démarchage](https://github.com/aj3423/SpamBlocker/issues/226) *(by @hayvan96)*
 
 ``````
