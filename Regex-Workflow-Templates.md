@@ -60,12 +60,44 @@ If you'd like to share your regex or workflow here, please create an issue label
 (?:33)?(1(?:62|63)|2(?:70|71)|3(?:77|78)|4(?:24|25)|5(?:68|69)|9(?:48|49))\d{6}
 ``````
 
-### TestCountry
-- [Test numbers](https://github.com/aj3423/SpamBlocker/issues/250) *(by @aj3423)*
+### INTERNATIONAL
+- [Tellows API Request](https://github.com/aj3423/SpamBlocker/issues/268) *(by @PocketFR)*
 
-``````
+```Use Tellows API (You can adjust the domain name to your country)
+
+```
 {
-  "aa": "bb",
-  "cc": 123
+	"id": 1,
+	"desc": "Tellows",
+	"actions": [
+	  {
+		"type": "ParseIncomingNumber",
+		"numberFilter": ".*"
+	  },
+	  {
+		"type": "HttpDownload",
+		"method": 0,
+		"url": "https://www.tellows.com/basic/num/%2B{cc}{domestic}?json=1",
+		"header": "",
+		"body": ""
+	  },
+	  {
+		"type": "ParseQueryResult",
+		"negativeSig": "\"score\":\"(7|8|9)\"",
+		"negativeFlags": 5,
+		"positiveSig": "\"score\":\"(1|2|3)\"",
+		"positiveFlags": 5,
+		"categorySig": "",
+		"categoryFlags": 5
+	  },
+	  {
+		"type": "FilterSpamResult"
+	  },
+	  {
+		"type": "ImportToSpamDB",
+		"importReason": "Manually"
+	  }
+	],
+	"enabled": true
 }
 ``````
