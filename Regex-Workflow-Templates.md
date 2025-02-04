@@ -1,10 +1,5 @@
 If you'd like to share your regex or workflow here, please create an issue labeled `share regex/workflow`, see [this guide](https://github.com/aj3423/SpamBlocker/issues/249) for instructions.
 
-### Country
-- [Description](https://github.com/aj3423/SpamBlocker/issues/270) *(by @aj3423)*
-
-```nnn```
-
 ### FRANCE Metropole
 - [A short and easy to read regex for France Metropole](https://github.com/aj3423/SpamBlocker/issues/238) *(by @JEAYNE)*
 
