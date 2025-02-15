@@ -61,6 +61,48 @@ If you'd like to share your regex or workflow here, please create an issue label
 ```
 
 ### INTERNATIONAL
+- [IPQualityScore API](https://github.com/aj3423/SpamBlocker/issues/288) *(by @PocketFR)*
+
+You need an API key from ipqualityscore.com. The free plan can handle up to 35 requests per day and 1,000 per month.
+Replace [API_KEY] with your own API Key in the URL.
+
+```
+{
+    "id": 1,
+    "desc": "IPQualityScore",
+    "actions": [
+        {
+            "type": "ParseIncomingNumber",
+            "numberFilter": ".*"
+        },
+        {
+            "type": "HttpDownload",
+            "method": 0,
+            "url": "https://www.ipqualityscore.com/api/json/phone/[API_KEY]/{cc}{domestic}",
+            "header": "",
+            "body": ""
+        },
+        {
+            "type": "ParseQueryResult",
+            "negativeSig": "\"fraud_score\":(6\\d|7\\d|8\\d|9\\d|100)",
+            "negativeFlags": 5,
+            "positiveSig": "\"fraud_score\":(0|\\d|1\\d|2\\d|3\\d|4\\d)",
+            "positiveFlags": 5,
+            "categorySig": "",
+            "categoryFlags": 5
+        },
+        {
+            "type": "FilterSpamResult"
+        },
+        {
+            "type": "ImportToSpamDB",
+            "importReason": "Manually"
+        }
+    ],
+    "enabled": true
+}}
+```
+
 - [Tellows API Request](https://github.com/aj3423/SpamBlocker/issues/268) *(by @PocketFR)*
 
 Use Tellows API (You can adjust the domain name to your country)
