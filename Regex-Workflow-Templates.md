@@ -63,7 +63,7 @@ If you'd like to share your regex or workflow here, please create an issue label
 ### INTERNATIONAL
 - [IPQualityScore API](https://github.com/aj3423/SpamBlocker/issues/288) *(by @PocketFR)*
 
-You need an API key from ipqualityscore.com. The free plan can handle up to 35 requests per day and 1,000 per month.
+You need an API key from https://www.ipqualityscore.com. The free plan can handle up to 35 requests per day and 1,000 per month.
 Replace [API_KEY] with your own API Key in the URL.
 
 ```
@@ -100,7 +100,7 @@ Replace [API_KEY] with your own API Key in the URL.
         }
     ],
     "enabled": true
-}}
+}
 ```
 
 - [Tellows API Request](https://github.com/aj3423/SpamBlocker/issues/268) *(by @PocketFR)*
