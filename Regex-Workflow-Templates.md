@@ -23,7 +23,7 @@ If you'd like to share your regex/workflow here, please check [this guide](https
     "actions": [
         {
             "type": "ParseIncomingNumber",
-            "numberFilter": "^(?:33:0)?\d{9}$"
+            "numberFilter": "^(?:33:0)?\\d{9}$"
         },
         {
             "type": "HttpDownload",
