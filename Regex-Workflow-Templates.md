@@ -11,7 +11,12 @@ If you'd like to share your regex/workflow here, please check [this guide](https
 ## FRANCE d'Outre-mer
 #### [A short and easy to read regex for France  DOM-TOM](https://github.com/aj3423/SpamBlocker/issues/239)
 ```
-^(?:33|0)?(?:9475|9476|9477|9478|9479)\d{5}$
+This original regex is wrong! Thanks @pled.
+See my reply to pled below.
+
+### The regex
+
+~~^(?:33|0)?(?:9475|9476|9477|9478|9479)\d{5}$~~
 ```
 
 ## France
