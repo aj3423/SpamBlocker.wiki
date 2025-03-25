@@ -8,17 +8,6 @@ If you'd like to share your regex/workflow here, please check [this guide](https
 ^(?:33|0)?(?:162|163|270|271|377|378|424|425|568|569|948|949)\d{6}$
 ```
 
-## FRANCE d'Outre-mer
-#### [A short and easy to read regex for France  DOM-TOM](https://github.com/aj3423/SpamBlocker/issues/239)
-```
-This original regex is wrong! Thanks @pled.
-See my reply to pled below.
-
-### The regex
-
-~~^(?:33|0)?(?:9475|9476|9477|9478|9479)\d{5}$~~
-```
-
 ## France
 #### [SIA](https://github.com/aj3423/SpamBlocker/issues/327)
 ```
