@@ -1,4 +1,4 @@
-This page is contributed by: *[@JEAYNE](https://github.com/JEAYNE)*, *[@PocketFR](https://github.com/PocketFR)*, *[@hayvan96](https://github.com/hayvan96)* 
+This page is contributed by: *[@JEAYNE](https://github.com/JEAYNE)*, *[@Percherie](https://github.com/Percherie)*, *[@PocketFR](https://github.com/PocketFR)*, *[@hayvan96](https://github.com/hayvan96)* 
 
 If you'd like to share your regex/workflow here, please check [this guide](https://github.com/aj3423/SpamBlocker/issues/249).
 
@@ -20,6 +20,44 @@ See my reply to pled below.
 ```
 
 ## France
+#### [SIA](https://github.com/aj3423/SpamBlocker/issues/327)
+```
+{
+    "id": 2,
+    "desc": "SIA France",
+    "actions": [
+        {
+            "type": "ParseIncomingNumber",
+            "numberFilter": "^(?:33|0)?\\d{9}$"
+        },
+        {
+            "type": "HttpDownload",
+            "method": 0,
+            "url": "https://www.doisjerepondre.fr/numero-de-telephone/0{domestic}",
+            "header": "",
+            "body": ""
+        },
+        {
+            "type": "ParseQueryResult",
+            "negativeSig": "\\dx négative",
+            "negativeFlags": 5,
+            "positiveSig": "\\dx positive",
+            "positiveFlags": 5,
+            "categorySig": "Catégories.*1x ([a-zA-Z0-9' ]+)</li>",
+            "categoryFlags": 1029
+        },
+        {
+            "type": "FilterSpamResult"
+        },
+        {
+            "type": "ImportToSpamDB",
+            "importReason": "Manually"
+        }
+    ],
+    "enabled": true
+}
+```
+
 #### [SIA request workflow (script)](https://github.com/aj3423/SpamBlocker/issues/265)
 ```
 {
