@@ -8,6 +8,20 @@ If you'd like to share your regex/workflow here, please check [this guide](https
 ^(?:33|0)?(?:162|163|270|271|377|378|424|425|568|569|948|949)\d{6}$
 ```
 
+## FRANCE d'Outre-mer
+#### [A short and easy to read regex for France  DOM-TOM](https://github.com/aj3423/SpamBlocker/issues/239)
+```
+| Region | valid regex |
+|--------|-------|
+| Guadeloupe, Saint-Martin et Saint-Barthélemy | ^(?:590\|0)9475\d{5}$ |
+| Guyane  | ^(?:594\|0)9476\d{5}$
+|  Martinique | ^(?:596\|0)9477\d{5}$ |
+| La Réunion, Mayotte et autres territoires de l’Océan Indien | ^(?:262\|0)(?:9478\|9479)\d{5}$ |
+
+Source:  This [pdf](https://www.arcep.fr/uploads/tx_gsavis/22-1583.pdf) published by ARCEP.
+Jump to: Annexe N°1, Chapter 2.3.7 "Conditions spécifiques aux numéros polyvalents vérifiés", Page 23/65.
+```
+
 ## France
 #### [SIA](https://github.com/aj3423/SpamBlocker/issues/327)
 ```
