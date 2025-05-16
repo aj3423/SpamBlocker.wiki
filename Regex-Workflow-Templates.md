@@ -1,4 +1,4 @@
-This page is contributed by: *[@JEAYNE](https://github.com/JEAYNE)*, *[@Percherie](https://github.com/Percherie)*, *[@PocketFR](https://github.com/PocketFR)*, *[@hayvan96](https://github.com/hayvan96)* 
+This page is contributed by: *[@JEAYNE](https://github.com/JEAYNE)*, *[@Malachiel87](https://github.com/Malachiel87)*, *[@Percherie](https://github.com/Percherie)*, *[@PocketFR](https://github.com/PocketFR)*, *[@hayvan96](https://github.com/hayvan96)* 
 
 If you'd like to share your regex/workflow here, please check [this guide](https://github.com/aj3423/SpamBlocker/issues/249).
 
@@ -141,4 +141,44 @@ Use Tellows API (You can adjust the domain name to your country)
 	],
 	"enabled": true
 }
+```
+
+## Italy
+#### [SIA (Chi le ha chiamato)](https://github.com/aj3423/SpamBlocker/issues/342)
+```
+Based on the original French SIA workflow i converted it for make it work with italy numbers (Chi le ha chiamato)
+`{
+    "id": 6,
+    "desc": "SIA Italy",
+    "actions": [
+        {
+            "type": "ParseIncomingNumber",
+            "numberFilter": ".*"
+        },
+        {
+            "type": "HttpDownload",
+            "method": 0,
+            "url": "[https://www.chistachiamando.it/numero-telefono/0{domestic}](https://www.chistachiamando.it/numero-telefono/0%7Bdomestic%7D)",
+            "header": "",
+            "body": ""
+        },
+        {
+            "type": "ParseQueryResult",
+            "negativeSig": "\\dx negativa",
+            "negativeFlags": 5,
+            "positiveSig": "\\dx positiva",
+            "positiveFlags": 5,
+            "categorySig": "Categorie.*1x ([a-zA-Z0-9' ]+)</li>",
+            "categoryFlags": 1029
+        },
+        {
+            "type": "FilterSpamResult"
+        },
+        {
+            "type": "ImportToSpamDB",
+            "importReason": "Manually"
+        }
+    ],
+    "enabled": true
+}`
 ```
