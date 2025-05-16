@@ -158,7 +158,7 @@ Based on the original French SIA workflow i converted it for make it work with i
         {
             "type": "HttpDownload",
             "method": 0,
-            "url": "[https://www.chistachiamando.it/numero-telefono/0{domestic}](https://www.chistachiamando.it/numero-telefono/0%7Bdomestic%7D)",
+            "url": "https://www.chistachiamando.it/numero-telefono/0{domestic}",
             "header": "",
             "body": ""
         },
