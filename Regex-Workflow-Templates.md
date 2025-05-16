@@ -145,9 +145,9 @@ Use Tellows API (You can adjust the domain name to your country)
 
 ## Italy
 #### [SIA (Chi le ha chiamato)](https://github.com/aj3423/SpamBlocker/issues/342)
-```
 Based on the original French SIA workflow i converted it for make it work with italy numbers (Chi le ha chiamato)
-`{
+```
+{
     "id": 6,
     "desc": "SIA Italy",
     "actions": [
@@ -180,5 +180,5 @@ Based on the original French SIA workflow i converted it for make it work with i
         }
     ],
     "enabled": true
-}`
+}
 ```
