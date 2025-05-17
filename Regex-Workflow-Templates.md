@@ -103,6 +103,44 @@ Jump to: Annexe N°1, Chapter 2.3.7 "Conditions spécifiques aux numéros polyva
 ```
 
 ## INTERNATIONAL
+#### [Callfilter API request](https://github.com/aj3423/SpamBlocker/issues/343)
+```
+{
+    "id": 7,
+    "desc": "CallFilter",
+    "actions": [
+        {
+            "type": "ParseIncomingNumber",
+            "numberFilter": ".*"
+        },
+        {
+            "type": "HttpDownload",
+            "method": 0,
+            "url": "https://callfilter.app/{number}",
+            "header": "",
+            "body": ""
+        },
+        {
+            "type": "ParseQueryResult",
+            "negativeSig": "\\dx negative",
+            "negativeFlags": 5,
+            "positiveSig": "\\dx positive",
+            "positiveFlags": 5,
+            "categorySig": "Categorie.*1x ([a-zA-Z0-9' ]+)</li>",
+            "categoryFlags": 1029
+        },
+        {
+            "type": "FilterSpamResult"
+        },
+        {
+            "type": "ImportToSpamDB",
+            "importReason": "Manually"
+        }
+    ],
+    "enabled": true
+}
+```
+
 #### [Tellows API Request](https://github.com/aj3423/SpamBlocker/issues/268)
 Use Tellows API (You can adjust the domain name to your country)
 
@@ -144,44 +182,6 @@ Use Tellows API (You can adjust the domain name to your country)
 ```
 
 ## Italy
-#### [Callfilter](https://github.com/aj3423/SpamBlocker/issues/343)
-```
-{
-    "id": 7,
-    "desc": "CallFilter",
-    "actions": [
-        {
-            "type": "ParseIncomingNumber",
-            "numberFilter": ".*"
-        },
-        {
-            "type": "HttpDownload",
-            "method": 0,
-            "url": "https://callfilter.app/{number}",
-            "header": "",
-            "body": ""
-        },
-        {
-            "type": "ParseQueryResult",
-            "negativeSig": "\\dx negative",
-            "negativeFlags": 5,
-            "positiveSig": "\\dx positive",
-            "positiveFlags": 5,
-            "categorySig": "Categorie.*1x ([a-zA-Z0-9' ]+)</li>",
-            "categoryFlags": 1029
-        },
-        {
-            "type": "FilterSpamResult"
-        },
-        {
-            "type": "ImportToSpamDB",
-            "importReason": "Manually"
-        }
-    ],
-    "enabled": true
-}
-```
-
 #### [SIA (Chi le ha chiamato)](https://github.com/aj3423/SpamBlocker/issues/342)
 Based on the original French SIA workflow i converted it for make it work with italy numbers (Chi le ha chiamato)
 ```
