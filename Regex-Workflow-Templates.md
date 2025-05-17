@@ -126,7 +126,7 @@ Jump to: Annexe N°1, Chapter 2.3.7 "Conditions spécifiques aux numéros polyva
             "negativeFlags": 5,
             "positiveSig": "\\dx positive",
             "positiveFlags": 5,
-            "categorySig": "Categorie.*1x ([a-zA-Z0-9' ]+)</li>",
+            "categorySig": "Categories.*1x ([a-zA-Z0-9' ]+)</li>",
             "categoryFlags": 1029
         },
         {
