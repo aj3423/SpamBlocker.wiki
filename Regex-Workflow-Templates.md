@@ -182,7 +182,7 @@ Use Tellows API (You can adjust the domain name to your country)
 ```
 
 ## Italy
-#### [slick.ly](https://github.com/aj3423/SpamBlocker/issues/347)
+#### [slick.ly API request](https://github.com/aj3423/SpamBlocker/issues/347)
 It should work in all country, just change the flag from it to another country code and the positive and negative flags name to your language. 
 ```
  "id": 11,
