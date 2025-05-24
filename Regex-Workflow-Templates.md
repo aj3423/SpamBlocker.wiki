@@ -181,7 +181,7 @@ Use Tellows API (You can adjust the domain name to your country)
 }
 ```
 
-## Italy
+## International
 #### [slick.ly API request](https://github.com/aj3423/SpamBlocker/issues/347)
 It should work in all country, just change the flag from it to another country code and the positive and negative flags name to your language. 
 ```
@@ -220,6 +220,7 @@ It should work in all country, just change the flag from it to another country c
 }
 ```
 
+## Italy
 #### [SIA (Chi le ha chiamato)](https://github.com/aj3423/SpamBlocker/issues/342)
 Based on the original French SIA workflow i converted it for make it work with italy numbers (Chi le ha chiamato)
 ```
