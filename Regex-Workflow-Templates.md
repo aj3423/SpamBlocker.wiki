@@ -182,6 +182,44 @@ Use Tellows API (You can adjust the domain name to your country)
 ```
 
 ## Italy
+#### [slick.ly](https://github.com/aj3423/SpamBlocker/issues/347)
+It should work in all country, just change the flag from it to another country code and the positive and negative flags name to your language. 
+```
+ "id": 11,
+    "desc": "slick.ly",
+    "actions": [
+        {
+            "type": "ParseIncomingNumber",
+            "numberFilter": ".*"
+        },
+        {
+            "type": "HttpDownload",
+            "method": 0,
+            "url": "https://slick.ly/it/{domestic}",
+            "header": "User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36\naccept-language: en-US,en;q=0.9",
+            "body": ""
+        },
+        {
+            "type": "ParseQueryResult",
+            "negativeSig": "Negativo",
+            "negativeFlags": 5,
+            "positiveSig": "Positivo",
+            "positiveFlags": 5,
+            "categorySig": "Sommario.*1x ([a-zA-Z0-9' ]+)</li>"
+            "categoryFlags": 1029
+        },
+        {
+            "type": "FilterSpamResult"
+        },
+        {
+            "type": "ImportToSpamDB",
+            "importReason": "Manually"
+        }
+    ],
+    "enabled": true
+}
+```
+
 #### [SIA (Chi le ha chiamato)](https://github.com/aj3423/SpamBlocker/issues/342)
 Based on the original French SIA workflow i converted it for make it work with italy numbers (Chi le ha chiamato)
 ```
