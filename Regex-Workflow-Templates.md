@@ -106,6 +106,7 @@ Jump to: Annexe N°1, Chapter 2.3.7 "Conditions spécifiques aux numéros polyva
 #### [slick.ly API request](https://github.com/aj3423/SpamBlocker/issues/347)
 It should work in all country, just change the flag from it to another country code and the positive and negative flags name to your language. 
 ```
+{
  "id": 11,
     "desc": "slick.ly",
     "actions": [
