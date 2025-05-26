@@ -1,6 +1,12 @@
-This page is contributed by: *[@JEAYNE](https://github.com/JEAYNE)*, *[@Malachiel87](https://github.com/Malachiel87)*, *[@Percherie](https://github.com/Percherie)*, *[@PocketFR](https://github.com/PocketFR)*, *[@hayvan96](https://github.com/hayvan96)* 
+This page is contributed by: *[@JEAYNE](https://github.com/JEAYNE)*, *[@Malachiel87](https://github.com/Malachiel87)*, *[@Percherie](https://github.com/Percherie)*, *[@PocketFR](https://github.com/PocketFR)*, *[@aj3423](https://github.com/aj3423)*, *[@hayvan96](https://github.com/hayvan96)* 
 
 If you'd like to share your regex/workflow here, please check [this guide](https://github.com/aj3423/SpamBlocker/issues/249).
+
+## Country
+#### [Description](https://github.com/aj3423/SpamBlocker/issues/348)
+```
+nenieni
+```
 
 ## FRANCE Metropole
 #### [A short and easy to read regex for France Metropole](https://github.com/aj3423/SpamBlocker/issues/238)
@@ -103,11 +109,6 @@ Jump to: Annexe N°1, Chapter 2.3.7 "Conditions spécifiques aux numéros polyva
 ```
 
 ## INTERNATIONAL
-#### [[Removed on author request]](https://github.com/aj3423/SpamBlocker/issues/347)
-```
-[Removed on author request[
-```
-
 #### [Callfilter API request](https://github.com/aj3423/SpamBlocker/issues/343)
 ```
 {
