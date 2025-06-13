@@ -1,4 +1,4 @@
-This page is contributed by: *[@JEAYNE](https://github.com/JEAYNE)*, *[@Malachiel87](https://github.com/Malachiel87)*, *[@Percherie](https://github.com/Percherie)*, *[@PocketFR](https://github.com/PocketFR)*, *[@hayvan96](https://github.com/hayvan96)* 
+This page is contributed by: *[@JEAYNE](https://github.com/JEAYNE)*, *[@Malachiel87](https://github.com/Malachiel87)*, *[@Percherie](https://github.com/Percherie)*, *[@PocketFR](https://github.com/PocketFR)*, *[@hayvan96](https://github.com/hayvan96)*, *[@revanmj](https://github.com/revanmj)* 
 
 If you'd like to share your regex/workflow here, please check [this guide](https://github.com/aj3423/SpamBlocker/issues/249).
 
@@ -207,6 +207,45 @@ Based on the original French SIA workflow i converted it for make it work with i
             "positiveSig": "\\dx positiva",
             "positiveFlags": 5,
             "categorySig": "Categorie.*1x ([a-zA-Z0-9' ]+)</li>",
+            "categoryFlags": 1029
+        },
+        {
+            "type": "FilterSpamResult"
+        },
+        {
+            "type": "ImportToSpamDB",
+            "importReason": "Manually"
+        }
+    ],
+    "enabled": true
+}
+```
+
+## Poland
+#### [odebractelefon.pl integration](https://github.com/aj3423/SpamBlocker/issues/352)
+```
+{
+    "id": 1,
+    "desc": "odebractelefon.pl",
+    "actions": [
+        {
+            "type": "ParseIncomingNumber",
+            "numberFilter": ".*"
+        },
+        {
+            "type": "HttpDownload",
+            "method": 0,
+            "url": "https://www.odebractelefon.pl/numer-telefonu/{domestic}",
+            "header": "",
+            "body": ""
+        },
+        {
+            "type": "ParseQueryResult",
+            "negativeSig": "\\dx negatywna",
+            "negativeFlags": 5,
+            "positiveSig": "\\dx pozytywna",
+            "positiveFlags": 5,
+            "categorySig": "Kategoria[\S\s]*\\dx ([a-zA-Z0-9' ]+)</li>",
             "categoryFlags": 1029
         },
         {
