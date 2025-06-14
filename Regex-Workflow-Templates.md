@@ -245,7 +245,7 @@ Based on the original French SIA workflow i converted it for make it work with i
             "negativeFlags": 5,
             "positiveSig": "\\dx pozytywna",
             "positiveFlags": 5,
-            "categorySig": "Kategoria[\S\s]*\\dx ([a-zA-Z0-9' ]+)</li>",
+            "categorySig": "Kategoria[\\S\\s]*\\dx ([a-zA-Z0-9' ]+)</li>",
             "categoryFlags": 1029
         },
         {
