@@ -206,7 +206,7 @@ Based on the original French SIA workflow i converted it for make it work with i
             "negativeFlags": 5,
             "positiveSig": "\\dx positiva",
             "positiveFlags": 5,
-            "categorySig": "Categorie.*1x ([a-zA-Z0-9' ]+)</li>",
+            "categorySig": "NEGATIVA ([A-Z]+)",
             "categoryFlags": 1029
         },
         {
