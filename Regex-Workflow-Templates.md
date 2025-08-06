@@ -1,4 +1,4 @@
-This page is contributed by: *[@JEAYNE](https://github.com/JEAYNE)*, *[@Malachiel87](https://github.com/Malachiel87)*, *[@Percherie](https://github.com/Percherie)*, *[@PocketFR](https://github.com/PocketFR)*, *[@hayvan96](https://github.com/hayvan96)*, *[@revanmj](https://github.com/revanmj)* 
+This page is contributed by: *[@JEAYNE](https://github.com/JEAYNE)*, *[@Malachiel87](https://github.com/Malachiel87)*, *[@Ofboir](https://github.com/Ofboir)*, *[@Percherie](https://github.com/Percherie)*, *[@PocketFR](https://github.com/PocketFR)*, *[@hayvan96](https://github.com/hayvan96)*, *[@revanmj](https://github.com/revanmj)* 
 
 If you'd like to share your regex/workflow here, please check [this guide](https://github.com/aj3423/SpamBlocker/issues/249).
 
@@ -21,6 +21,13 @@ Source:  This [pdf](https://www.arcep.fr/uploads/tx_gsavis/22-1583.pdf) publishe
 Jump to: Annexe N°1, Chapter 2.3.7 "Conditions spécifiques aux numéros polyvalents vérifiés", Page 23/65.
 
 ## France
+#### [Onoff](https://github.com/aj3423/SpamBlocker/issues/399)
+```
+^(33)?(64466|64467|64468|64469|7568|7569)\d{4,5}$
+
+[Source](https://info.signal-arnaques.com/bonnes-pratiques/onoff-numeros-virtuels/)
+```
+
 #### [SIA](https://github.com/aj3423/SpamBlocker/issues/327)
 ```
 {
