@@ -24,8 +24,6 @@ Jump to: Annexe N°1, Chapter 2.3.7 "Conditions spécifiques aux numéros polyva
 #### [Onoff](https://github.com/aj3423/SpamBlocker/issues/399)
 ```
 ^(33)?(64466|64467|64468|64469|7568|7569)\d{4,5}$
-
-[Source](https://info.signal-arnaques.com/bonnes-pratiques/onoff-numeros-virtuels/)
 ```
 
 #### [SIA](https://github.com/aj3423/SpamBlocker/issues/327)
