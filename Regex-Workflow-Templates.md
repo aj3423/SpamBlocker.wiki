@@ -112,7 +112,7 @@ Jump to: Annexe N°1, Chapter 2.3.7 "Conditions spécifiques aux numéros polyva
 Phoneblock Workflow
 
 Use Phoneblock API in a workflow to import phone numbers into your database, for offline access.
-You should replace `your-phoneblock-api-key` with your Phoneblock Api key. You can adjust the number of votes.
+You should replace `<<your-phoneblock-api-key>>` with your Phoneblock Api key. You can adjust the number of votes.
 
 ````json
 {
