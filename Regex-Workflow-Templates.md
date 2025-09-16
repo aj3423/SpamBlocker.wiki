@@ -1,4 +1,4 @@
-This page is contributed by: *[@JEAYNE](https://github.com/JEAYNE)*, *[@Malachiel87](https://github.com/Malachiel87)*, *[@Ofboir](https://github.com/Ofboir)*, *[@Percherie](https://github.com/Percherie)*, *[@PocketFR](https://github.com/PocketFR)*, *[@hayvan96](https://github.com/hayvan96)*, *[@revanmj](https://github.com/revanmj)* 
+This page is contributed by: *[@JEAYNE](https://github.com/JEAYNE)*, *[@Malachiel87](https://github.com/Malachiel87)*, *[@Ofboir](https://github.com/Ofboir)*, *[@Percherie](https://github.com/Percherie)*, *[@PocketFR](https://github.com/PocketFR)*, *[@hayvan96](https://github.com/hayvan96)*, *[@ptr1120](https://github.com/ptr1120)*, *[@revanmj](https://github.com/revanmj)* 
 
 If you'd like to share your regex/workflow here, please check [this guide](https://github.com/aj3423/SpamBlocker/issues/249).
 
@@ -105,6 +105,53 @@ Jump to: Annexe N°1, Chapter 2.3.7 "Conditions spécifiques aux numéros polyva
 #### [Blocage Démarchage](https://github.com/aj3423/SpamBlocker/issues/226)
 ```
 (?:33)?(1(?:62|63)|2(?:70|71)|3(?:77|78)|4(?:24|25)|5(?:68|69)|9(?:48|49))\d{6}
+```
+
+## Germany
+#### [Workflow: PhoneBlock](https://github.com/aj3423/SpamBlocker/issues/418)
+Phoneblock Workflow
+
+Use Phoneblock API in a workflow to import phone numbers into your database, for offline access.
+You should replace `your-phoneblock-api-key` with your Phoneblock Api key. You can adjust the number of votes.
+
+````json
+{
+  "id": 5,
+  "desc": "PhoneBlock Blocklist 🇩🇪 🌐",
+  "schedule": {
+    "type": "Weekly",
+    "weekdays": [
+      "MONDAY",
+      "TUESDAY",
+      "WEDNESDAY",
+      "THURSDAY",
+      "FRIDAY"
+    ],
+    "time": {
+      "hour": 18,
+      "min": 0
+    }
+  },
+  "actions": [
+    {
+      "type": "HttpDownload",
+      "method": 0,
+      "url": "https://phoneblock.net/phoneblock/api/blocklist?minVotes=4&format=xml",
+      "header": "{bearer_auth(<<your-phoneblock-api-key>>)}",
+      "body": ""
+    },
+  
+    {
+      "type": "ParseXML",
+      "xpath": "/blocklist/numbers/phone-info/@phone"
+    },
+    {
+      "type": "ImportToSpamDB",
+      "importReason": "Manually"
+    }
+  ],
+  "enabled": true
+}
 ```
 
 ## INTERNATIONAL
