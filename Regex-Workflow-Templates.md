@@ -120,13 +120,7 @@ You should replace `<<your-phoneblock-api-key>>` with your Phoneblock Api key. Y
   "desc": "PhoneBlock Blocklist 🇩🇪 🌐",
   "schedule": {
     "type": "Weekly",
-    "weekdays": [
-      "MONDAY",
-      "TUESDAY",
-      "WEDNESDAY",
-      "THURSDAY",
-      "FRIDAY"
-    ],
+    "weekdays": [ "FRIDAY" ],
     "time": {
       "hour": 18,
       "min": 0
