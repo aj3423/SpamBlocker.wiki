@@ -6,6 +6,7 @@ If you'd like to share your regex/workflow here, please check [this guide](https
 #### [Anatel's Telemarketing prefix](https://github.com/aj3423/SpamBlocker/issues/420)
 ```
 ^(55|0)303.*
+With raw number enabled
 ```
 
 ## FRANCE Metropole
