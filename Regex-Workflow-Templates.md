@@ -116,35 +116,39 @@ You should replace `<<your-phoneblock-api-key>>` with your Phoneblock Api key. Y
 
 ```json
 {
-  "id": 5,
-  "desc": "PhoneBlock Blocklist 🇩🇪 🌐",
-  "schedule": {
-    "type": "Weekly",
-    "weekdays": [ "FRIDAY" ],
-    "time": {
-      "hour": 18,
-      "min": 0
-    }
-  },
-  "actions": [
-    {
-      "type": "HttpDownload",
-      "method": 0,
-      "url": "https://phoneblock.net/phoneblock/api/blocklist?minVotes=4&format=xml",
-      "header": "{bearer_auth(<<your-phoneblock-api-key>>)}",
-      "body": ""
+    "id": 5,
+    "desc": "PhoneBlock Blocklist 🇩🇪 🌐",
+    "schedule": {
+        "type": "Periodically",
+        "time": {
+            "hour": 23,
+            "min": 0
+        }
     },
-  
-    {
-      "type": "ParseXML",
-      "xpath": "/blocklist/numbers/phone-info/@phone"
-    },
-    {
-      "type": "ImportToSpamDB",
-      "importReason": "Manually"
-    }
-  ],
-  "enabled": true
+    "actions": [
+        {
+            "type": "HttpDownload",
+            "method": 0,
+            "url": "https://phoneblock.net/phoneblock/api/blocklist?minVotes=4&format=xml",
+			"header": "{bearer_auth(<<your-phoneblock-api-key>>)}",
+            "body": ""
+        },
+        {
+            "type": "ParseXML",
+            "xpath": "/blocklist/numbers/phone-info/@phone"
+        },
+        {
+            "type": "ConvertNumber",
+            "from": "(^0+)",
+            "flags": 0,
+            "to": ""
+        },
+        {
+            "type": "ImportToSpamDB",
+            "importReason": "ByAPI"
+        }
+    ],
+    "enabled": true
 }
 ```
 
