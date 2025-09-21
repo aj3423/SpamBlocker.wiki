@@ -2,46 +2,6 @@ This page is contributed by: *[@JEAYNE](https://github.com/JEAYNE)*, *[@Malachie
 
 If you'd like to share your regex/workflow here, please check [this guide](https://github.com/aj3423/SpamBlocker/issues/249).
 
-## Italy
-#### [SIA (Chi le ha chiamato)](https://github.com/aj3423/SpamBlocker/issues/342)
-Based on the original French SIA workflow i converted it for make it work with italy numbers (Chi le ha chiamato)
-```
-{
-    "id": 6,
-    "desc": "SIA Italy",
-    "actions": [
-        {
-            "type": "ParseIncomingNumber",
-            "numberFilter": ".*"
-        },
-        {
-            "type": "HttpDownload",
-            "method": 0,
-            "url": "https://www.chistachiamando.it/numero-telefono/{domestic}",
-            "header": "",
-            "body": ""
-        },
-        {
-            "type": "ParseQueryResult",
-            "negativeSig": "\\dx negativa",
-            "negativeFlags": 5,
-            "positiveSig": "\\dx positiva",
-            "positiveFlags": 5,
-            "categorySig": "NEGATIVA ([A-Z]+)",
-            "categoryFlags": 1029
-        },
-        {
-            "type": "FilterSpamResult"
-        },
-        {
-            "type": "ImportToSpamDB",
-            "importReason": "Manually"
-        }
-    ],
-    "enabled": true
-}
-```
-
 ## Poland
 #### [odebractelefon.pl integration](https://github.com/aj3423/SpamBlocker/issues/352)
 ```
@@ -236,6 +196,46 @@ Jump to: Annexe N°1, Chapter 2.3.7 "Conditions spécifiques aux numéros polyva
 #### [Blocage Démarchage](https://github.com/aj3423/SpamBlocker/issues/226)
 ```
 (?:33)?(1(?:62|63)|2(?:70|71)|3(?:77|78)|4(?:24|25)|5(?:68|69)|9(?:48|49))\d{6}
+```
+
+## 🇮🇹 Italy
+#### [SIA (Chi le ha chiamato)](https://github.com/aj3423/SpamBlocker/issues/342)
+Based on the original French SIA workflow i converted it for make it work with italy numbers (Chi le ha chiamato)
+```
+{
+    "id": 6,
+    "desc": "SIA Italy",
+    "actions": [
+        {
+            "type": "ParseIncomingNumber",
+            "numberFilter": ".*"
+        },
+        {
+            "type": "HttpDownload",
+            "method": 0,
+            "url": "https://www.chistachiamando.it/numero-telefono/{domestic}",
+            "header": "",
+            "body": ""
+        },
+        {
+            "type": "ParseQueryResult",
+            "negativeSig": "\\dx negativa",
+            "negativeFlags": 5,
+            "positiveSig": "\\dx positiva",
+            "positiveFlags": 5,
+            "categorySig": "NEGATIVA ([A-Z]+)",
+            "categoryFlags": 1029
+        },
+        {
+            "type": "FilterSpamResult"
+        },
+        {
+            "type": "ImportToSpamDB",
+            "importReason": "Manually"
+        }
+    ],
+    "enabled": true
+}
 ```
 
 ## 🌐 INTERNATIONAL
