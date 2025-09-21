@@ -9,49 +9,6 @@ If you'd like to share your regex/workflow here, please check [this guide](https
 ```
 
 ## France
-#### [Onoff](https://github.com/aj3423/SpamBlocker/issues/399)
-```
-^(33)?(64466|64467|64468|64469|7568|7569)\d{4,5}$
-```
-
-#### [SIA](https://github.com/aj3423/SpamBlocker/issues/327)
-```
-{
-    "id": 2,
-    "desc": "SIA France",
-    "actions": [
-        {
-            "type": "ParseIncomingNumber",
-            "numberFilter": "^(?:33|0)?\\d{9}$"
-        },
-        {
-            "type": "HttpDownload",
-            "method": 0,
-            "url": "https://www.doisjerepondre.fr/numero-de-telephone/0{domestic}",
-            "header": "",
-            "body": ""
-        },
-        {
-            "type": "ParseQueryResult",
-            "negativeSig": "\\dx négative",
-            "negativeFlags": 5,
-            "positiveSig": "\\dx positive",
-            "positiveFlags": 5,
-            "categorySig": "Catégories.*1x ([a-zA-Z0-9' ]+)</li>",
-            "categoryFlags": 1029
-        },
-        {
-            "type": "FilterSpamResult"
-        },
-        {
-            "type": "ImportToSpamDB",
-            "importReason": "Manually"
-        }
-    ],
-    "enabled": true
-}
-```
-
 #### [SIA request workflow (script)](https://github.com/aj3423/SpamBlocker/issues/265)
 ```
 {
@@ -316,3 +273,47 @@ With raw number enabled
 
 Source:  This [pdf](https://www.arcep.fr/uploads/tx_gsavis/22-1583.pdf) published by ARCEP.
 Jump to: Annexe N°1, Chapter 2.3.7 "Conditions spécifiques aux numéros polyvalents vérifiés", Page 23/65.
+
+## 🇫🇷 France
+#### [Onoff](https://github.com/aj3423/SpamBlocker/issues/399)
+```
+^(33)?(64466|64467|64468|64469|7568|7569)\d{4,5}$
+```
+
+#### [SIA](https://github.com/aj3423/SpamBlocker/issues/327)
+```
+{
+    "id": 2,
+    "desc": "SIA France",
+    "actions": [
+        {
+            "type": "ParseIncomingNumber",
+            "numberFilter": "^(?:33|0)?\\d{9}$"
+        },
+        {
+            "type": "HttpDownload",
+            "method": 0,
+            "url": "https://www.doisjerepondre.fr/numero-de-telephone/0{domestic}",
+            "header": "",
+            "body": ""
+        },
+        {
+            "type": "ParseQueryResult",
+            "negativeSig": "\\dx négative",
+            "negativeFlags": 5,
+            "positiveSig": "\\dx positive",
+            "positiveFlags": 5,
+            "categorySig": "Catégories.*1x ([a-zA-Z0-9' ]+)</li>",
+            "categoryFlags": 1029
+        },
+        {
+            "type": "FilterSpamResult"
+        },
+        {
+            "type": "ImportToSpamDB",
+            "importReason": "Manually"
+        }
+    ],
+    "enabled": true
+}
+```
