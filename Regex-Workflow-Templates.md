@@ -2,13 +2,6 @@ This page is contributed by: *[@JEAYNE](https://github.com/JEAYNE)*, *[@Malachie
 
 If you'd like to share your regex/workflow here, please check [this guide](https://github.com/aj3423/SpamBlocker/issues/249).
 
-## Brazil
-#### [Anatel's Telemarketing prefix](https://github.com/aj3423/SpamBlocker/issues/420)
-```
-`^(\+55|0)303.*`
-With raw number enabled
-```
-
 ## FRANCE Metropole
 #### [A short and easy to read regex for France Metropole](https://github.com/aj3423/SpamBlocker/issues/238)
 ```
@@ -315,4 +308,11 @@ Based on the original French SIA workflow i converted it for make it work with i
     ],
     "enabled": true
 }
+```
+
+## 🇧🇷 Brazil
+#### [Anatel's Telemarketing prefix](https://github.com/aj3423/SpamBlocker/issues/420)
+```
+`^(\+55|0)303.*`
+With raw number enabled
 ```
