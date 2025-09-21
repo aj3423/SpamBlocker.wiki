@@ -2,51 +2,6 @@ This page is contributed by: *[@JEAYNE](https://github.com/JEAYNE)*, *[@Malachie
 
 If you'd like to share your regex/workflow here, please check [this guide](https://github.com/aj3423/SpamBlocker/issues/249).
 
-## FRANCE Metropole
-#### [A short and easy to read regex for France Metropole](https://github.com/aj3423/SpamBlocker/issues/238)
-```
-^(?:33|0)?(?:162|163|270|271|377|378|424|425|568|569|948|949)\d{6}$
-```
-
-## France
-#### [SIA request workflow (script)](https://github.com/aj3423/SpamBlocker/issues/265)
-```
-{
-    "id": 1,
-    "desc": "SIA France",
-    "actions": [
-        {
-            "type": "ParseIncomingNumber",
-            "numberFilter": "^(?:33:0)?\\d{9}$"
-        },
-        {
-            "type": "HttpDownload",
-            "method": 0,
-            "url": "https://www.doisjerepondre.fr/numero-de-telephone/0{domestic}",
-            "header": "",
-            "body": ""
-        },
-        {
-            "type": "ParseQueryResult",
-            "negativeSig": "\\dx négative",
-            "negativeFlags": 5,
-            "positiveSig": "",
-            "positiveFlags": 5,
-            "categorySig": "NéGATIVE ([A-Z]+)",
-            "categoryFlags": 1029
-        },
-        {
-            "type": "FilterSpamResult"
-        },
-        {
-            "type": "ImportToSpamDB",
-            "importReason": "Manually"
-        }
-    ],
-    "enabled": true
-}
-```
-
 ## INTERNATIONAL
 #### [Callfilter API request](https://github.com/aj3423/SpamBlocker/issues/343)
 ```
@@ -257,6 +212,12 @@ You should replace `<<your-phoneblock-api-key>>` with your Phoneblock Api key. Y
 }
 ```
 
+## 🇫🇷 FRANCE Metropole
+#### [A short and easy to read regex for France Metropole](https://github.com/aj3423/SpamBlocker/issues/238)
+```
+^(?:33|0)?(?:162|163|270|271|377|378|424|425|568|569|948|949)\d{6}$
+```
+
 ## 🇫🇷 FRANCE d'Outre-mer
 #### [A short and easy to read regex for France  DOM-TOM](https://github.com/aj3423/SpamBlocker/issues/239)
 | Region | valid regex |
@@ -299,6 +260,44 @@ Jump to: Annexe N°1, Chapter 2.3.7 "Conditions spécifiques aux numéros polyva
             "positiveSig": "\\dx positive",
             "positiveFlags": 5,
             "categorySig": "Catégories.*1x ([a-zA-Z0-9' ]+)</li>",
+            "categoryFlags": 1029
+        },
+        {
+            "type": "FilterSpamResult"
+        },
+        {
+            "type": "ImportToSpamDB",
+            "importReason": "Manually"
+        }
+    ],
+    "enabled": true
+}
+```
+
+#### [SIA request workflow (script)](https://github.com/aj3423/SpamBlocker/issues/265)
+```
+{
+    "id": 1,
+    "desc": "SIA France",
+    "actions": [
+        {
+            "type": "ParseIncomingNumber",
+            "numberFilter": "^(?:33:0)?\\d{9}$"
+        },
+        {
+            "type": "HttpDownload",
+            "method": 0,
+            "url": "https://www.doisjerepondre.fr/numero-de-telephone/0{domestic}",
+            "header": "",
+            "body": ""
+        },
+        {
+            "type": "ParseQueryResult",
+            "negativeSig": "\\dx négative",
+            "negativeFlags": 5,
+            "positiveSig": "",
+            "positiveFlags": 5,
+            "categorySig": "NéGATIVE ([A-Z]+)",
             "categoryFlags": 1029
         },
         {
