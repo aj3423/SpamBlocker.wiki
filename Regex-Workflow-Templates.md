@@ -47,51 +47,6 @@ If you'd like to share your regex/workflow here, please check [this guide](https
 }
 ```
 
-## Germany
-#### [Workflow: PhoneBlock](https://github.com/aj3423/SpamBlocker/issues/418)
-Phoneblock Workflow
-
-Use Phoneblock API in a workflow to import phone numbers into your database, for offline access.
-You should replace `<<your-phoneblock-api-key>>` with your Phoneblock Api key. You can adjust the number of votes.
-
-```json
-{
-    "id": 5,
-    "desc": "PhoneBlock Blocklist 🇩🇪 🌐",
-    "schedule": {
-        "type": "Periodically",
-        "time": {
-            "hour": 23,
-            "min": 0
-        }
-    },
-    "actions": [
-        {
-            "type": "HttpDownload",
-            "method": 0,
-            "url": "https://phoneblock.net/phoneblock/api/blocklist?minVotes=4&format=xml",
-			"header": "{bearer_auth(<<your-phoneblock-api-key>>)}",
-            "body": ""
-        },
-        {
-            "type": "ParseXML",
-            "xpath": "/blocklist/numbers/phone-info/@phone"
-        },
-        {
-            "type": "ConvertNumber",
-            "from": "(^0+)",
-            "flags": 0,
-            "to": ""
-        },
-        {
-            "type": "ImportToSpamDB",
-            "importReason": "ByAPI"
-        }
-    ],
-    "enabled": true
-}
-```
-
 ## INTERNATIONAL
 #### [Callfilter API request](https://github.com/aj3423/SpamBlocker/issues/343)
 ```
@@ -255,6 +210,51 @@ Based on the original French SIA workflow i converted it for make it work with i
 ```
 `^(\+55|0)303.*`
 With raw number enabled
+```
+
+## 🇩🇪 Germany
+#### [Workflow: PhoneBlock](https://github.com/aj3423/SpamBlocker/issues/418)
+Phoneblock Workflow
+
+Use Phoneblock API in a workflow to import phone numbers into your database, for offline access.
+You should replace `<<your-phoneblock-api-key>>` with your Phoneblock Api key. You can adjust the number of votes.
+
+```json
+{
+    "id": 5,
+    "desc": "PhoneBlock Blocklist 🇩🇪 🌐",
+    "schedule": {
+        "type": "Periodically",
+        "time": {
+            "hour": 23,
+            "min": 0
+        }
+    },
+    "actions": [
+        {
+            "type": "HttpDownload",
+            "method": 0,
+            "url": "https://phoneblock.net/phoneblock/api/blocklist?minVotes=4&format=xml",
+			"header": "{bearer_auth(<<your-phoneblock-api-key>>)}",
+            "body": ""
+        },
+        {
+            "type": "ParseXML",
+            "xpath": "/blocklist/numbers/phone-info/@phone"
+        },
+        {
+            "type": "ConvertNumber",
+            "from": "(^0+)",
+            "flags": 0,
+            "to": ""
+        },
+        {
+            "type": "ImportToSpamDB",
+            "importReason": "ByAPI"
+        }
+    ],
+    "enabled": true
+}
 ```
 
 ## 🇫🇷 FRANCE d'Outre-mer
