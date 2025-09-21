@@ -47,11 +47,6 @@ If you'd like to share your regex/workflow here, please check [this guide](https
 }
 ```
 
-#### [Blocage Démarchage](https://github.com/aj3423/SpamBlocker/issues/226)
-```
-(?:33)?(1(?:62|63)|2(?:70|71)|3(?:77|78)|4(?:24|25)|5(?:68|69)|9(?:48|49))\d{6}
-```
-
 ## Germany
 #### [Workflow: PhoneBlock](https://github.com/aj3423/SpamBlocker/issues/418)
 Phoneblock Workflow
@@ -316,4 +311,9 @@ Jump to: Annexe N°1, Chapter 2.3.7 "Conditions spécifiques aux numéros polyva
     ],
     "enabled": true
 }
+```
+
+#### [Blocage Démarchage](https://github.com/aj3423/SpamBlocker/issues/226)
+```
+(?:33)?(1(?:62|63)|2(?:70|71)|3(?:77|78)|4(?:24|25)|5(?:68|69)|9(?:48|49))\d{6}
 ```
