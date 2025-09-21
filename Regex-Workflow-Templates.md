@@ -5,9 +5,10 @@ If you'd like to share your regex/workflow here, please check [this guide](https
 ## 🇧🇷 Brazil
 #### [Anatel's Telemarketing prefix](https://github.com/aj3423/SpamBlocker/issues/420)
 ```
-`^(\+55|0)303.*`
-With raw number enabled
+^(\+55|0)303\d{7}$
 ```
+
+Make sure "Raw number" is enabled in the regex flags.
 
 ## 🇩🇪 Germany
 #### [Workflow: PhoneBlock](https://github.com/aj3423/SpamBlocker/issues/418)
