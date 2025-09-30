@@ -8,9 +8,12 @@ If you'd like to share your regex/workflow here, please check [this guide](https
 ^(\+55|0)303\d{7}$
 ```
 
-> [!WARNING]
+> [!IMPORTANT]
 > 🇬🇧 Make sure "Raw number" is enabled in the regex flags.
+>
 > 🇧🇷 Certifique-se que a opção "Número bruto" está ativada nos sinalizadores de regex.
+
+More info: https://www.gov.br/anatel/pt-br/regulado/numeracao/telemarketing-ativo-prefixo-0303
 
 ## 🇩🇪 Germany
 #### [Workflow: PhoneBlock](https://github.com/aj3423/SpamBlocker/issues/418)
