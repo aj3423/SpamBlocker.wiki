@@ -4,14 +4,14 @@ If you'd like to share your regex/workflow here, please check [this guide](https
 
 ## 🇧🇷 Brazil
 #### [Telemarketing prefix](https://github.com/aj3423/SpamBlocker/issues/420)
-```
+```regex
 ^(\+55|0)303\d{7}$
 ```
 
 > [!IMPORTANT]
-> 🇬🇧 Make sure "Raw number" is enabled in the regex flags.
+> 🇬🇧 Make sure the "Raw number" option is enabled in the regex flags.
 >
-> 🇧🇷 Certifique-se que a opção "Número bruto" está ativada nos sinalizadores de regex.
+> 🇧🇷 Certifique-se que a opção "Número bruto" está ativada nas flags de regex.
 
 More info: https://www.gov.br/anatel/pt-br/regulado/numeracao/telemarketing-ativo-prefixo-0303
 
