@@ -2,46 +2,6 @@ This page is contributed by: *[@JEAYNE](https://github.com/JEAYNE)*, *[@Malachie
 
 If you'd like to share your regex/workflow here, please check [this guide](https://github.com/aj3423/SpamBlocker/issues/249).
 
-## Ukraine
-#### [Callfilter API request](https://github.com/aj3423/SpamBlocker/issues/434)
-```
-{
-    "id": 5,
-    "desc": "CallFilter",
-    "actions": [
-        {
-            "type": "ParseIncomingNumber",
-            "numberFilter": ".*"
-        },
-        {
-            "type": "HttpDownload",
-            "method": 0,
-            "url": "https://callfilter.app/{number}",
-            "header": "",
-            "body": ""
-        },
-        {
-            "type": "ParseQueryResult",
-            "negativeSig": "\\dx негативні",
-            "negativeFlags": 5,
-            "positiveSig": "\\dx позитивні",
-            "positiveFlags": 5,
-            "categorySig": "Categories.*?\\d+x ([a-zA-Zа-яА-Я0-9' ]+)</li>",
-            "categoryFlags": 1029,
-            "categoryMapping": ""
-        },
-        {
-            "type": "FilterSpamResult"
-        },
-        {
-            "type": "ImportToSpamDB",
-            "importReason": "Manually"
-        }
-    ],
-    "enabled": true
-}
-```
-
 ## 🇧🇷 Brazil
 #### [Telemarketing prefix](https://github.com/aj3423/SpamBlocker/issues/420)
 ```regex
@@ -271,6 +231,46 @@ Based on the original French SIA workflow i converted it for make it work with i
             "positiveFlags": 5,
             "categorySig": "Kategoria[\\S\\s]*\\dx ([a-zA-Z0-9' ]+)</li>",
             "categoryFlags": 1029
+        },
+        {
+            "type": "FilterSpamResult"
+        },
+        {
+            "type": "ImportToSpamDB",
+            "importReason": "Manually"
+        }
+    ],
+    "enabled": true
+}
+```
+
+## 🇺🇦 Ukraine
+#### [Callfilter API request](https://github.com/aj3423/SpamBlocker/issues/434)
+```
+{
+    "id": 5,
+    "desc": "CallFilter",
+    "actions": [
+        {
+            "type": "ParseIncomingNumber",
+            "numberFilter": ".*"
+        },
+        {
+            "type": "HttpDownload",
+            "method": 0,
+            "url": "https://callfilter.app/{number}",
+            "header": "",
+            "body": ""
+        },
+        {
+            "type": "ParseQueryResult",
+            "negativeSig": "\\dx негативні",
+            "negativeFlags": 5,
+            "positiveSig": "\\dx позитивні",
+            "positiveFlags": 5,
+            "categorySig": "Categories.*?\\d+x ([a-zA-Zа-яА-Я0-9' ]+)</li>",
+            "categoryFlags": 1029,
+            "categoryMapping": ""
         },
         {
             "type": "FilterSpamResult"
