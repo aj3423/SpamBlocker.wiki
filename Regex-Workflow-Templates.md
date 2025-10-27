@@ -1,6 +1,43 @@
-This page is contributed by: *[@JEAYNE](https://github.com/JEAYNE)*, *[@Malachiel87](https://github.com/Malachiel87)*, *[@Ofboir](https://github.com/Ofboir)*, *[@Percherie](https://github.com/Percherie)*, *[@PocketFR](https://github.com/PocketFR)*, *[@hayvan96](https://github.com/hayvan96)*, *[@lucasmz-dev](https://github.com/lucasmz-dev)*, *[@ptr1120](https://github.com/ptr1120)*, *[@revanmj](https://github.com/revanmj)*, *[@vanek49](https://github.com/vanek49)* 
+This page is contributed by: *[@JEAYNE](https://github.com/JEAYNE)*, *[@Lindvorn](https://github.com/Lindvorn)*, *[@Malachiel87](https://github.com/Malachiel87)*, *[@Ofboir](https://github.com/Ofboir)*, *[@Percherie](https://github.com/Percherie)*, *[@PocketFR](https://github.com/PocketFR)*, *[@hayvan96](https://github.com/hayvan96)*, *[@lucasmz-dev](https://github.com/lucasmz-dev)*, *[@ptr1120](https://github.com/ptr1120)*, *[@revanmj](https://github.com/revanmj)*, *[@vanek49](https://github.com/vanek49)* 
 
 If you'd like to share your regex/workflow here, please check [this guide](https://github.com/aj3423/SpamBlocker/issues/249).
+
+## UA
+#### [telefonnyjdovidnyk.com.ua](https://github.com/aj3423/SpamBlocker/issues/450)
+```
+{
+    "id": 6,
+    "desc": "[www.telefonnyjdovidnyk.com.ua](http://www.telefonnyjdovidnyk.com.ua/)",
+    "actions": [
+        {
+            "type": "ParseIncomingNumber",
+            "numberFilter": "\\d+"
+        },
+        {
+            "type": "HttpDownload",
+            "method": 0,
+            "url": "[https://www.telefonnyjdovidnyk.com.ua/nomer/{number](https://www.telefonnyjdovidnyk.com.ua/nomer/%7Bnumber)}",
+            "header": "",
+            "body": ""
+        },
+        {
+            "type": "ParseQueryResult",
+            "negativeSig": "Ступінь небезпеки.*((?:7|8|9|10)\\d) %</span>",
+            "negativeFlags": 5,
+            "positiveSig": "Ступінь небезпеки.*((?:0|1|2)?\\d) %</span>",
+            "positiveFlags": 5
+        },
+        {
+            "type": "FilterSpamResult"
+        },
+        {
+            "type": "ImportToSpamDB",
+            "importReason": "Manually"
+        }
+    ],
+    "enabled": true
+}
+```
 
 ## 🇧🇷 Brazil
 #### [Telemarketing prefix](https://github.com/aj3423/SpamBlocker/issues/420)
