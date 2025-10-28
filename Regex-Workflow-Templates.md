@@ -2,7 +2,7 @@ This page is contributed by: *[@JEAYNE](https://github.com/JEAYNE)*, *[@Lindvorn
 
 If you'd like to share your regex/workflow here, please check [this guide](https://github.com/aj3423/SpamBlocker/issues/249).
 
-## UA Ukraine
+## ua Ukraine
 #### [telefonnyjdovidnyk](https://github.com/aj3423/SpamBlocker/issues/450)
 ```
 {
