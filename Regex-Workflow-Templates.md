@@ -2,43 +2,6 @@ This page is contributed by: *[@JEAYNE](https://github.com/JEAYNE)*, *[@Lindvorn
 
 If you'd like to share your regex/workflow here, please check [this guide](https://github.com/aj3423/SpamBlocker/issues/249).
 
-## ua Ukraine
-#### [telefonnyjdovidnyk](https://github.com/aj3423/SpamBlocker/issues/450)
-```
-{
-    "id": 6,
-    "desc": "[www.telefonnyjdovidnyk.com.ua](http://www.telefonnyjdovidnyk.com.ua/)",
-    "actions": [
-        {
-            "type": "ParseIncomingNumber",
-            "numberFilter": "\\d+"
-        },
-        {
-            "type": "HttpDownload",
-            "method": 0,
-            "url": "[https://www.telefonnyjdovidnyk.com.ua/nomer/{number](https://www.telefonnyjdovidnyk.com.ua/nomer/%7Bnumber)}",
-            "header": "",
-            "body": ""
-        },
-        {
-            "type": "ParseQueryResult",
-            "negativeSig": "Ступінь небезпеки.*((?:7|8|9|10)\\d) %</span>",
-            "negativeFlags": 5,
-            "positiveSig": "Ступінь небезпеки.*((?:0|1|2)?\\d) %</span>",
-            "positiveFlags": 5
-        },
-        {
-            "type": "FilterSpamResult"
-        },
-        {
-            "type": "ImportToSpamDB",
-            "importReason": "Manually"
-        }
-    ],
-    "enabled": true
-}
-```
-
 ## 🇧🇷 Brazil
 #### [Telemarketing prefix](https://github.com/aj3423/SpamBlocker/issues/420)
 ```regex
@@ -282,6 +245,42 @@ Based on the original French SIA workflow i converted it for make it work with i
 ```
 
 ## 🇺🇦 Ukraine
+#### [telefonnyjdovidnyk](https://github.com/aj3423/SpamBlocker/issues/450)
+```
+{
+    "id": 6,
+    "desc": "[www.telefonnyjdovidnyk.com.ua](http://www.telefonnyjdovidnyk.com.ua/)",
+    "actions": [
+        {
+            "type": "ParseIncomingNumber",
+            "numberFilter": "\\d+"
+        },
+        {
+            "type": "HttpDownload",
+            "method": 0,
+            "url": "[https://www.telefonnyjdovidnyk.com.ua/nomer/{number](https://www.telefonnyjdovidnyk.com.ua/nomer/%7Bnumber)}",
+            "header": "",
+            "body": ""
+        },
+        {
+            "type": "ParseQueryResult",
+            "negativeSig": "Ступінь небезпеки.*((?:7|8|9|10)\\d) %</span>",
+            "negativeFlags": 5,
+            "positiveSig": "Ступінь небезпеки.*((?:0|1|2)?\\d) %</span>",
+            "positiveFlags": 5
+        },
+        {
+            "type": "FilterSpamResult"
+        },
+        {
+            "type": "ImportToSpamDB",
+            "importReason": "Manually"
+        }
+    ],
+    "enabled": true
+}
+```
+
 #### [Callfilter API request](https://github.com/aj3423/SpamBlocker/issues/434)
 ```
 {
