@@ -26,19 +26,23 @@ You should replace `<<your-phoneblock-api-key>>` with your Phoneblock Api key. Y
 {
     "id": 5,
     "desc": "PhoneBlock Blocklist 🇩🇪 🌐",
-    "schedule": {
-        "type": "Periodically",
-        "time": {
-            "hour": 23,
-            "min": 0
-        }
+    "trigger": {
+        "type": "Schedule",
+        "enabled": true,
+        "schedule": {
+            "type": "Periodically",
+            "time": {
+                "hour": 23,
+                "min": 0
+            }
+        },
     },
     "actions": [
         {
             "type": "HttpDownload",
             "method": 0,
             "url": "https://phoneblock.net/phoneblock/api/blocklist?minVotes=4&format=xml",
-			"header": "{bearer_auth(<<your-phoneblock-api-key>>)}",
+            "header": "{bearer_auth(<<your-phoneblock-api-key>>)}",
             "body": ""
         },
         {
@@ -55,8 +59,7 @@ You should replace `<<your-phoneblock-api-key>>` with your Phoneblock Api key. Y
             "type": "ImportToSpamDB",
             "importReason": "ByAPI"
         }
-    ],
-    "enabled": true
+    ]
 }
 ```
 
