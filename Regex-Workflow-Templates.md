@@ -35,7 +35,7 @@ You should replace `<<your-phoneblock-api-key>>` with your Phoneblock Api key. Y
                 "hour": 23,
                 "min": 0
             }
-        },
+        }
     },
     "actions": [
         {
