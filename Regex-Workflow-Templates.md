@@ -1,4 +1,4 @@
-This page is contributed by: *[@JEAYNE](https://github.com/JEAYNE)*, *[@Lindvorn](https://github.com/Lindvorn)*, *[@Malachiel87](https://github.com/Malachiel87)*, *[@Ofboir](https://github.com/Ofboir)*, *[@Percherie](https://github.com/Percherie)*, *[@PocketFR](https://github.com/PocketFR)*, *[@hayvan96](https://github.com/hayvan96)*, *[@lucasmz-dev](https://github.com/lucasmz-dev)*, *[@ptr1120](https://github.com/ptr1120)*, *[@revanmj](https://github.com/revanmj)*, *[@vanek49](https://github.com/vanek49)* 
+This page is contributed by: *[@JEAYNE](https://github.com/JEAYNE)*, *[@Lindvorn](https://github.com/Lindvorn)*, *[@Malachiel87](https://github.com/Malachiel87)*, *[@Ofboir](https://github.com/Ofboir)*, *[@Percherie](https://github.com/Percherie)*, *[@PocketFR](https://github.com/PocketFR)*, *[@hayvan96](https://github.com/hayvan96)*, *[@lucasmz-dev](https://github.com/lucasmz-dev)*, *[@revanmj](https://github.com/revanmj)*, *[@vanek49](https://github.com/vanek49)* 
 
 If you'd like to share your regex/workflow here, please check [this guide](https://github.com/aj3423/SpamBlocker/issues/249).
 
@@ -14,54 +14,6 @@ If you'd like to share your regex/workflow here, please check [this guide](https
 > 🇧🇷 Certifique-se que a opção "Número bruto" está ativada nas flags de regex.
 
 More info: https://www.gov.br/anatel/pt-br/regulado/numeracao/telemarketing-ativo-prefixo-0303
-
-## 🇩🇪 Germany
-#### [Workflow: PhoneBlock](https://github.com/aj3423/SpamBlocker/issues/418)
-Phoneblock Workflow
-
-Use Phoneblock API in a workflow to import phone numbers into your database, for offline access.
-You should replace `<<your-phoneblock-api-key>>` with your Phoneblock Api key. You can adjust the number of votes.
-
-```json
-{
-    "id": 5,
-    "desc": "PhoneBlock Blocklist 🇩🇪 🌐",
-    "trigger": {
-        "type": "Schedule",
-        "enabled": true,
-        "schedule": {
-            "type": "Periodically",
-            "time": {
-                "hour": 23,
-                "min": 0
-            }
-        }
-    },
-    "actions": [
-        {
-            "type": "HttpDownload",
-            "method": 0,
-            "url": "https://phoneblock.net/phoneblock/api/blocklist?minVotes=4&format=xml",
-            "header": "{bearer_auth(<<your-phoneblock-api-key>>)}",
-            "body": ""
-        },
-        {
-            "type": "ParseXML",
-            "xpath": "/blocklist/numbers/phone-info/@phone"
-        },
-        {
-            "type": "ConvertNumber",
-            "from": "(^0+)",
-            "flags": 0,
-            "to": ""
-        },
-        {
-            "type": "ImportToSpamDB",
-            "importReason": "ByAPI"
-        }
-    ]
-}
-```
 
 ## 🇫🇷 FRANCE Metropole
 #### [A short and easy to read regex for France Metropole](https://github.com/aj3423/SpamBlocker/issues/238)
