@@ -15,6 +15,12 @@ If you'd like to share your regex/workflow here, please check [this guide](https
 
 More info: https://www.gov.br/anatel/pt-br/regulado/numeracao/telemarketing-ativo-prefixo-0303
 
+## 🇫🇷 FRANCE Metropole
+#### [A short and easy to read regex for France Metropole](https://github.com/aj3423/SpamBlocker/issues/238)
+```
+^(?:33|0)?(?:162|163|270|271|377|378|424|425|568|569|948|949)\d{6}$
+```
+
 ## 🇫🇷 France
 #### [Query API: Dois-je répondre?](https://github.com/aj3423/SpamBlocker/issues/528)
 Importer dans la section `Query API`. Par défaut, la priorité de cette section est `-1`. C’est pourquoi cette requête ne sera déclenchée que si tous les autres filtres n’ont pas bloqué ou forcé l’autorisation de l’appel.
@@ -165,6 +171,11 @@ En ajoutant cette RegEx, tous ces numéros sont bloqués. Ils sont responsables 
 
 Source:  This [pdf](https://www.arcep.fr/uploads/tx_gsavis/22-1583.pdf) published by ARCEP.
 Jump to: Annexe N°1, Chapter 2.3.7 "Conditions spécifiques aux numéros polyvalents vérifiés", Page 23/65.
+
+#### [Blocage Démarchage](https://github.com/aj3423/SpamBlocker/issues/226)
+```
+(?:33)?(1(?:62|63)|2(?:70|71)|3(?:77|78)|4(?:24|25)|5(?:68|69)|9(?:48|49))\d{6}
+```
 
 ## 🇮🇹 Italy
 #### [SIA (Chi le ha chiamato)](https://github.com/aj3423/SpamBlocker/issues/342)
