@@ -15,18 +15,6 @@ If you'd like to share your regex/workflow here, please check [this guide](https
 
 More info: https://www.gov.br/anatel/pt-br/regulado/numeracao/telemarketing-ativo-prefixo-0303
 
-## 🇫🇷 FRANCE Métropole
-#### [RegEx to block démarchage (most spam calls)](https://github.com/aj3423/SpamBlocker/issues/524)
-```
-^(?:33)?(16[23]|268[89]|27[01]|37[78]|42[45]|56[89]|598[7-9]|947[5-9]|94[89])\d{5,6}$
-```
-
-N’utilisez aucun flag RegEx.
-
-Les numéros de démarchage sont encadrés par l’ARCEP. Il doivent utiliser un certain schéma défini [ici](https://www.arcep.fr/la-regulation/grands-dossiers-thematiques-transverses/la-numerotation.html#c8961). Ils sont labellisés tels que : **_Numéros polyvalents vérifiés (pouvant être utilisés comme numéro d’appelant par des systèmes automatisés d’appels et d’envoi de messages)_**. Ainsi, ils sont facilement identifiables puisque commençant toujours par certains numéros.
-
-En ajoutant cette RegEx, tous ces numéros sont bloqués. Ils sont responsables de la très grande majorité des appels indésirables.
-
 ## 🇫🇷 FRANCE d'Outre-mer
 #### [A short and easy to read regex for France  DOM-TOM](https://github.com/aj3423/SpamBlocker/issues/239)
 | Region | valid regex |
@@ -40,6 +28,17 @@ Source:  This [pdf](https://www.arcep.fr/uploads/tx_gsavis/22-1583.pdf) publishe
 Jump to: Annexe N°1, Chapter 2.3.7 "Conditions spécifiques aux numéros polyvalents vérifiés", Page 23/65.
 
 ## 🇫🇷 France
+#### [démarchage téléphonique en métropole](https://github.com/aj3423/SpamBlocker/issues/524)
+```
+^(?:33)?(16[23]|268[89]|27[01]|37[78]|42[45]|56[89]|598[7-9]|947[5-9]|94[89])\d{5,6}$
+```
+
+N’utilisez aucun flag RegEx.
+
+Les numéros de démarchage sont encadrés par l’ARCEP. Il doivent utiliser un certain schéma défini [ici](https://www.arcep.fr/la-regulation/grands-dossiers-thematiques-transverses/la-numerotation.html#c8961). Ils sont labellisés tels que : **_Numéros polyvalents vérifiés (pouvant être utilisés comme numéro d’appelant par des systèmes automatisés d’appels et d’envoi de messages)_**. Ainsi, ils sont facilement identifiables puisque commençant toujours par certains numéros.
+
+En ajoutant cette RegEx, tous ces numéros sont bloqués. Ils sont responsables de la très grande majorité des appels indésirables.
+
 #### [Onoff](https://github.com/aj3423/SpamBlocker/issues/399)
 ```
 ^(33)?(64466|64467|64468|64469|7568|7569)\d{4,5}$
