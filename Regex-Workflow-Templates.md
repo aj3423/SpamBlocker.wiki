@@ -291,6 +291,28 @@ Based on the original French SIA workflow i converted it for make it work with i
 ```
 
 ## 🌐 INTERNATIONAL
+#### [Block numbers from Maghreb](https://github.com/aj3423/SpamBlocker/issues/525)
+```
+^(\+|00)(212|213|216|218|222)\d+$
+```
+
+
+
+> [!IMPORTANT]
+> **Only useful if you reside OUTSIDE the Maghreb** and receive some spams from there.
+> Enable the `Raw Number` flag as in the screenshot below. _This should prevent issues with local numbers in their national format._
+
+<img width="300" alt="Image" src="https://github.com/user-attachments/assets/4ae45871-030b-4e06-aab0-1f04c634a506" />
+
+This RegEx matches those countries:
+| Country | Country Code |
+| :--- | :--- |
+| Algeria | +213 |
+| Libya | +218 |
+| Mauritania | +222 |
+| Morocco | +212 |
+| Tunisia | +216 |
+
 #### [Callfilter API request](https://github.com/aj3423/SpamBlocker/issues/343)
 ```
 {
