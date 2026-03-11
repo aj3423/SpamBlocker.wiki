@@ -27,10 +27,7 @@ More info: https://www.gov.br/anatel/pt-br/regulado/numeracao/telemarketing-ativ
 ^(?:33)?(16[23]|268[89]|27[01]|37[78]|42[45]|56[89]|598[7-9]|947[5-9]|94[89])\d{5,6}$
 ```
 
-Don’t use any RegEx flag.
-Replace the issues #238 and #226.
-
-## For french users
+N’utilisez aucun flag RegEx.
 
 Les numéros de démarchage sont encadrés par l’ARCEP. Il doivent utiliser un certain schéma défini [ici](https://www.arcep.fr/la-regulation/grands-dossiers-thematiques-transverses/la-numerotation.html#c8961). Ils sont labellisés tels que : **_Numéros polyvalents vérifiés (pouvant être utilisés comme numéro d’appelant par des systèmes automatisés d’appels et d’envoi de messages)_**. Ainsi, ils sont facilement identifiables puisque commençant toujours par certains numéros.
 
