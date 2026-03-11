@@ -32,7 +32,7 @@ Replace the issues #238 and #226.
 
 ## For french users
 
-Les numéros de démarchage sont encadrés par l’ARCEP. Il doivent utiliser un certain schéma défini [ici](https://www.arcep.fr/la-regulation/grands-dossiers-thematiques-transverses/la-numerotation.html#c8961). Ils sont labellisés tels que : *Numéros polyvalents vérifiés (pouvant être utilisés comme numéro d’appelant par des systèmes automatisés d’appels et d’envoi de messages)*. Ainsi, ils sont facilement identifiables puisque commençant toujours par certains numéros.
+Les numéros de démarchage sont encadrés par l’ARCEP. Il doivent utiliser un certain schéma défini [ici](https://www.arcep.fr/la-regulation/grands-dossiers-thematiques-transverses/la-numerotation.html#c8961). Ils sont labellisés tels que : **_Numéros polyvalents vérifiés (pouvant être utilisés comme numéro d’appelant par des systèmes automatisés d’appels et d’envoi de messages)_**. Ainsi, ils sont facilement identifiables puisque commençant toujours par certains numéros.
 
 En ajoutant cette RegEx, tous ces numéros sont bloqués. Ils sont responsables de la très grande majorité des appels indésirables.
 
