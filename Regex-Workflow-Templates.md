@@ -1,4 +1,4 @@
-This page is contributed by: *[@JEAYNE](https://github.com/JEAYNE)*, *[@Lindvorn](https://github.com/Lindvorn)*, *[@Malachiel87](https://github.com/Malachiel87)*, *[@Ofboir](https://github.com/Ofboir)*, *[@Percherie](https://github.com/Percherie)*, *[@PocketFR](https://github.com/PocketFR)*, *[@hayvan96](https://github.com/hayvan96)*, *[@lucasmz-dev](https://github.com/lucasmz-dev)*, *[@revanmj](https://github.com/revanmj)*, *[@vanek49](https://github.com/vanek49)* 
+This page is contributed by: *[@Fred-Vatin](https://github.com/Fred-Vatin)*, *[@JEAYNE](https://github.com/JEAYNE)*, *[@Lindvorn](https://github.com/Lindvorn)*, *[@Malachiel87](https://github.com/Malachiel87)*, *[@Ofboir](https://github.com/Ofboir)*, *[@Percherie](https://github.com/Percherie)*, *[@PocketFR](https://github.com/PocketFR)*, *[@hayvan96](https://github.com/hayvan96)*, *[@lucasmz-dev](https://github.com/lucasmz-dev)*, *[@revanmj](https://github.com/revanmj)*, *[@vanek49](https://github.com/vanek49)* 
 
 If you'd like to share your regex/workflow here, please check [this guide](https://github.com/aj3423/SpamBlocker/issues/249).
 
@@ -20,6 +20,21 @@ More info: https://www.gov.br/anatel/pt-br/regulado/numeracao/telemarketing-ativ
 ```
 ^(?:33|0)?(?:162|163|270|271|377|378|424|425|568|569|948|949)\d{6}$
 ```
+
+## 🇫🇷 FRANCE Métropole
+#### [RegEx to block démarchage (most spam calls)](https://github.com/aj3423/SpamBlocker/issues/524)
+```
+^(?:33)?(16[23]|268[89]|27[01]|37[78]|42[45]|56[89]|598[7-9]|947[5-9]|94[89])\d{5,6}$
+```
+
+Don’t use any RegEx flag.
+Replace the issues #238 and #226.
+
+## For french users
+
+Les numéros de démarchage sont encadrés par l’ARCEP. Il doivent utiliser un certain schéma défini [ici](https://www.arcep.fr/la-regulation/grands-dossiers-thematiques-transverses/la-numerotation.html#c8961). Ils sont labellisés tels que : *Numéros polyvalents vérifiés (pouvant être utilisés comme numéro d’appelant par des systèmes automatisés d’appels et d’envoi de messages)*. Ainsi, ils sont facilement identifiables puisque commençant toujours par certains numéros.
+
+En ajoutant cette RegEx, tous ces numéros sont bloqués. Ils sont responsables de la très grande majorité des appels indésirables.
 
 ## 🇫🇷 FRANCE d'Outre-mer
 #### [A short and easy to read regex for France  DOM-TOM](https://github.com/aj3423/SpamBlocker/issues/239)
