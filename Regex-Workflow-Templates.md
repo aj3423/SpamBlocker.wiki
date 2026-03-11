@@ -15,12 +15,6 @@ If you'd like to share your regex/workflow here, please check [this guide](https
 
 More info: https://www.gov.br/anatel/pt-br/regulado/numeracao/telemarketing-ativo-prefixo-0303
 
-## 🇫🇷 FRANCE Metropole
-#### [A short and easy to read regex for France Metropole](https://github.com/aj3423/SpamBlocker/issues/238)
-```
-^(?:33|0)?(?:162|163|270|271|377|378|424|425|568|569|948|949)\d{6}$
-```
-
 ## 🇫🇷 FRANCE Métropole
 #### [RegEx to block démarchage (most spam calls)](https://github.com/aj3423/SpamBlocker/issues/524)
 ```
