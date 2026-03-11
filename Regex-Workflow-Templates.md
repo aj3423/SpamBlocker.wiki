@@ -17,11 +17,6 @@ More info: https://www.gov.br/anatel/pt-br/regulado/numeracao/telemarketing-ativ
 
 ## 🇫🇷 France
 #### [Query API: Dois-je répondre?](https://github.com/aj3423/SpamBlocker/issues/528)
-Importer dans la section `Query API`. Par défaut, la priorité de cette section est `-1`. C’est pourquoi cette requête ne sera déclenchée que si tous les autres filtres n’ont pas bloqué ou forcé l’autorisation de l’appel.
-
-**Que fait cette requête ?**
-Si le numéro est déclaré comme frauduleux ou indésirable par https://www.doisjerepondre.fr, il sera ajouté à la base de données et sa prochaine tentative d’appel sera bloquée par le filtre `Database` si activé.
-
 ```json
 {
 	"id": 2,
@@ -59,10 +54,6 @@ Si le numéro est déclaré comme frauduleux ou indésirable par https://www.doi
 }
 ```
 
----
-
-Replaces and fixes #327 and #265
-
 #### [démarchage téléphonique en métropole](https://github.com/aj3423/SpamBlocker/issues/524)
 ```
 ^(?:33)?(16[23]|268[89]|27[01]|37[78]|42[45]|56[89]|598[7-9]|947[5-9]|94[89])\d{5,6}$
@@ -77,82 +68,6 @@ En ajoutant cette RegEx, tous ces numéros sont bloqués. Ils sont responsables 
 #### [Onoff](https://github.com/aj3423/SpamBlocker/issues/399)
 ```
 ^(33)?(64466|64467|64468|64469|7568|7569)\d{4,5}$
-```
-
-#### [SIA](https://github.com/aj3423/SpamBlocker/issues/327)
-```
-{
-    "id": 2,
-    "desc": "SIA France",
-    "actions": [
-        {
-            "type": "ParseIncomingNumber",
-            "numberFilter": "^(?:33|0)?\\d{9}$"
-        },
-        {
-            "type": "HttpDownload",
-            "method": 0,
-            "url": "https://www.doisjerepondre.fr/numero-de-telephone/0{domestic}",
-            "header": "",
-            "body": ""
-        },
-        {
-            "type": "ParseQueryResult",
-            "negativeSig": "\\dx négative",
-            "negativeFlags": 5,
-            "positiveSig": "\\dx positive",
-            "positiveFlags": 5,
-            "categorySig": "Catégories.*1x ([a-zA-Z0-9' ]+)</li>",
-            "categoryFlags": 1029
-        },
-        {
-            "type": "FilterSpamResult"
-        },
-        {
-            "type": "ImportToSpamDB",
-            "importReason": "Manually"
-        }
-    ],
-    "enabled": true
-}
-```
-
-#### [SIA request workflow](https://github.com/aj3423/SpamBlocker/issues/265)
-```
-{
-    "id": 1,
-    "desc": "SIA France",
-    "actions": [
-        {
-            "type": "ParseIncomingNumber",
-            "numberFilter": "^(?:33:0)?\\d{9}$"
-        },
-        {
-            "type": "HttpDownload",
-            "method": 0,
-            "url": "https://www.doisjerepondre.fr/numero-de-telephone/0{domestic}",
-            "header": "",
-            "body": ""
-        },
-        {
-            "type": "ParseQueryResult",
-            "negativeSig": "\\dx négative",
-            "negativeFlags": 5,
-            "positiveSig": "",
-            "positiveFlags": 5,
-            "categorySig": "NéGATIVE ([A-Z]+)",
-            "categoryFlags": 1029
-        },
-        {
-            "type": "FilterSpamResult"
-        },
-        {
-            "type": "ImportToSpamDB",
-            "importReason": "Manually"
-        }
-    ],
-    "enabled": true
-}
 ```
 
 #### [d'Outre-mer](https://github.com/aj3423/SpamBlocker/issues/239)
