@@ -70,7 +70,7 @@ En ajoutant cette RegEx, tous ces numéros sont bloqués. Ils sont responsables 
 }
 ```
 
-#### [SIA request workflow (script)](https://github.com/aj3423/SpamBlocker/issues/265)
+#### [SIA request workflow](https://github.com/aj3423/SpamBlocker/issues/265)
 ```
 {
     "id": 1,
