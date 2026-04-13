@@ -1,6 +1,54 @@
-This page is contributed by: *[@Fred-Vatin](https://github.com/Fred-Vatin)*, *[@JEAYNE](https://github.com/JEAYNE)*, *[@Lindvorn](https://github.com/Lindvorn)*, *[@Malachiel87](https://github.com/Malachiel87)*, *[@Ofboir](https://github.com/Ofboir)*, *[@Percherie](https://github.com/Percherie)*, *[@PocketFR](https://github.com/PocketFR)*, *[@hayvan96](https://github.com/hayvan96)*, *[@lucasmz-dev](https://github.com/lucasmz-dev)*, *[@revanmj](https://github.com/revanmj)*, *[@vanek49](https://github.com/vanek49)* 
+This page is contributed by: *[@Fred-Vatin](https://github.com/Fred-Vatin)*, *[@JEAYNE](https://github.com/JEAYNE)*, *[@Lindvorn](https://github.com/Lindvorn)*, *[@Malachiel87](https://github.com/Malachiel87)*, *[@Ofboir](https://github.com/Ofboir)*, *[@Percherie](https://github.com/Percherie)*, *[@PocketFR](https://github.com/PocketFR)*, *[@Sjh01](https://github.com/Sjh01)*, *[@hayvan96](https://github.com/hayvan96)*, *[@lucasmz-dev](https://github.com/lucasmz-dev)*, *[@revanmj](https://github.com/revanmj)*, *[@vanek49](https://github.com/vanek49)* 
 
 If you'd like to share your regex/workflow here, please check [this guide](https://github.com/aj3423/SpamBlocker/issues/249).
+
+## Country
+#### [Italy](https://github.com/aj3423/SpamBlocker/issues/548)
+```
+Query API for chistachiamando.it
+It works fine if at least 1 negative feedback is reported.
+
+{
+    "type": "QueryApi",
+    "id": 2,
+    "desc": "chistachiamando. it",
+    "actions": [
+        {
+            "type": "ParseIncomingNumber",
+            "numberFilter": ".*",
+            "forwardType": 0
+        },
+        {
+            "type": "HttpDownload",
+            "method": 0,
+            "url": "https://www.chistachiamando.it/numero-telefono/{domestic}",
+            "header": "",
+            "body": "",
+            "enableRetry": false,
+            "retryTimes": 0,
+            "retryDelayMs": 0
+        },
+        {
+            "type": "ParseQueryResult",
+            "negativeSig": "negativa",
+            "negativeFlags": 0,
+            "positiveSig": "positiva",
+            "positiveFlags": 0,
+            "categorySig": "",
+            "categoryFlags": 0,
+            "categoryMapping": ""
+        },
+        {
+            "type": "FilterSpamResult"
+        },
+        {
+            "type": "ImportToSpamDB",
+            "importReason": "Manually"
+        }
+    ],
+    "enabled": true
+}
+```
 
 ## 🇧🇷 Brazil
 #### [Telemarketing prefix](https://github.com/aj3423/SpamBlocker/issues/420)
