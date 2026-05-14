@@ -53,7 +53,7 @@ object Protocol {
 - For SMS apps
   - They gain access to advanced blocking features immediately, allowing devs to focus on UI/UX development. 
 - For SpamBlocker
-  - While it can handle SMS (notifications) by itself, handling messages and notifications in different apps makes an inconsistent user experience.
+  - While it can handle SMS (notifications) by itself, handling messages and notifications in different apps makes an inconsistent user experience. And now it can officially claim to be a Call/<b>SMS</b> blocker.
   - SpamBlocker can't delete messages, only the SMS app has that permission. With reliable spam detection, the SMS app can silently clear blocked messages.
 - For users
   - Users should be able to choose whatever app(s) they want for SMS blocking.
