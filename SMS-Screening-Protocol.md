@@ -26,7 +26,8 @@ Both the SMS app and providers must implement this action `sms.screening.provide
     </service>
   ```
 They then communicate via `Binder/Messenger/Intent`. See examples:
-- [Using SpamBlocker as a provider in QUIK SMS](https://github.com/aj3423/quik/blob/master/data/src/main/java/com/moez/QKSMS/blocking/SpamBlockerBlockingClient.kt)
+- Using SpamBlocker as a provider in QUIK SMS
+  [QUIK](https://github.com/aj3423/quik/blob/master/data/src/main/java/com/moez/QKSMS/blocking/SpamBlockerBlockingClient.kt) [SpamBlocker](https://github.com/aj3423/SpamBlocker/blob/master/app/src/main/java/spam/blocker/service/PublicSMSScreeningService.kt)
 - [A more complex example that handles timeout](https://github.com/aj3423/sms_screening_demo/)
 
 Following definitions should remain consistent across all apps:
