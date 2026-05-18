@@ -1,5 +1,3 @@
-(Corrections and ideas are welcome)
-
 # Background 
   While Android has call screening feature that allows users to choose an app for blocking calls, it lacks system-level support for SMS screening. Fortunately, we can do it ourselves. 
 
@@ -51,13 +49,15 @@ object Protocol {
 }
 ```
 
-# Benefits:
+# Benefits
 - For SMS apps
   - They gain access to advanced blocking features immediately, allowing devs to focus on UI/UX development. 
 - For SpamBlocker
-  - While it can handle SMS (notifications) by itself, handling messages and notifications in different apps makes an inconsistent user experience. And now it can officially claim to be a Call/<b>SMS</b> blocker.
-  - SpamBlocker can't delete messages, only the SMS app has that permission. With reliable spam detection, the SMS app can silently clear blocked messages.
+  - While it can handle SMS (notifications) by itself, handling messages and notifications in different apps makes an inconsistent user experience.
+  - SpamBlocker can't delete messages, only the SMS app has that permission. With reliable spam detection, the SMS app will be able to auto clear spam messages.
 - For users
   - Users should be able to choose whatever app(s) they want for SMS blocking.
   - Multiple screening apps can potentially work together, sequentially or even simultaneously, providing a more comprehensive screening result. (While technically this is possible for call screening as well, it's more practical for SMS)
 
+# Problem
+- This introduces extra development overhead for SMS apps, given that most of them already support regex filtering, this might not worth the effort.
