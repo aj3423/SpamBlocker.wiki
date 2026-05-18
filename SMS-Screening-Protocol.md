@@ -51,12 +51,12 @@ object Protocol {
 
 # Benefits
 - For SMS apps
-  - They gain access to advanced blocking features immediately, allowing devs to focus on UI/UX development. 
+  - They gain access to advanced blocking features immediately(e.g. AI-powered blocking), allowing devs to focus on UI/UX development. 
 - For SpamBlocker
   - While it can handle SMS (notifications) by itself, handling messages and notifications in different apps makes an inconsistent user experience.
   - SpamBlocker can't delete messages, only the SMS app has that permission. With reliable spam detection, the SMS app will be able to auto clear spam messages.
 - For users
-  - Users should be able to choose whatever app(s) they want for SMS blocking.
+  - Users will be able to choose whatever app(s) they want for SMS blocking.
   - Multiple screening apps can potentially work together, sequentially or even simultaneously, providing a more comprehensive screening result. (While technically this is possible for call screening as well, it's more practical for SMS)
 
 # Problem
