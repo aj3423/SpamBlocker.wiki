@@ -23,11 +23,7 @@ Both the SMS app and providers must implement this action `sms.screening.provide
         </intent-filter>
     </service>
   ```
-They then communicate via `Binder/Messenger/Intent`. See examples:
-- Using SpamBlocker as a provider in QUIK SMS
-  - [QUIK](https://github.com/aj3423/quik/blob/master/data/src/main/java/com/moez/QKSMS/blocking/SpamBlockerBlockingClient.kt) 
-  - [SpamBlocker](https://github.com/aj3423/SpamBlocker/blob/master/app/src/main/java/spam/blocker/service/PublicSMSScreeningService.kt)
-- [A more complex example that handles timeout](https://github.com/aj3423/sms_screening_demo/)
+They then communicate via `Binder/Messenger/Intent`. 
 
 Following definitions should remain consistent across all apps:
 ```
@@ -49,9 +45,15 @@ object Protocol {
 }
 ```
 
+# Examples
+- Using SpamBlocker as a provider in QUIK SMS
+  - [QUIK implementation](https://github.com/aj3423/quik/blob/master/data/src/main/java/com/moez/QKSMS/blocking/SpamBlockerBlockingClient.kt) - Apks are available on the [release page](https://github.com/aj3423/quik/releases)
+  - [SpamBlocker implementation](https://github.com/aj3423/SpamBlocker/blob/master/app/src/main/java/spam/blocker/service/PublicSMSScreeningService.kt) - It's now a built-in feature
+- [A more complex example that handles timeout](https://github.com/aj3423/sms_screening_demo/)
+
 # Benefits
 - For SMS apps
-  - They gain access to advanced blocking features immediately(e.g. AI-powered blocking), allowing devs to focus on UI/UX development. 
+  - Immediately gain advanced blocking features(e.g. AI-powered blocking), allowing devs to focus on UI/UX development. 
 - For SpamBlocker
   - While it can handle SMS (notifications) by itself, handling messages and notifications in different apps makes an inconsistent user experience.
   - SpamBlocker can't delete messages, only the SMS app has that permission. With reliable spam detection, the SMS app will be able to auto clear spam messages.
