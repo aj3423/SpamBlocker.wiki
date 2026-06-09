@@ -239,7 +239,7 @@ Based on the original French SIA workflow i converted it for make it work with i
 ## 🌐 INTERNATIONAL
 #### [Check SMS using Google Gemini](https://github.com/aj3423/SpamBlocker/issues/589)
 > [!WARNING]  
-> Charges will apply once the Gemini free tier quota is exceeded.
+> Charges will apply once the Gemini free tier quota is exceeded. This usually won't happen unless you get flooded with a massive number of messages
 
 Here is how to screen SMS messages using gemini flash 3.5 :
 
