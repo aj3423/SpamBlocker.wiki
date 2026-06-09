@@ -238,7 +238,10 @@ Based on the original French SIA workflow i converted it for make it work with i
 
 ## 🌐 INTERNATIONAL
 #### [Check SMS using Google Gemini](https://github.com/aj3423/SpamBlocker/issues/589)
-Here is the workflow I use to block SMS messages using gemini flash 3.5 :
+> [!WARNING]  
+> Charges will apply once the Gemini free tier quota is exceeded.
+
+Here is how to screen SMS messages using gemini flash 3.5 :
 
 1. Create API key: https://aistudio.google.com/app/api-keys
 2. Replace the `_______YOUR_API_KEY________` below with your key
