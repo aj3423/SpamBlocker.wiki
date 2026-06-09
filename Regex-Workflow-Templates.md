@@ -1,4 +1,4 @@
-This page is contributed by: *[@Fred-Vatin](https://github.com/Fred-Vatin)*, *[@JEAYNE](https://github.com/JEAYNE)*, *[@Lindvorn](https://github.com/Lindvorn)*, *[@Malachiel87](https://github.com/Malachiel87)*, *[@Ofboir](https://github.com/Ofboir)*, *[@Percherie](https://github.com/Percherie)*, *[@PocketFR](https://github.com/PocketFR)*, *[@hayvan96](https://github.com/hayvan96)*, *[@lucasmz-dev](https://github.com/lucasmz-dev)*, *[@revanmj](https://github.com/revanmj)*, *[@vanek49](https://github.com/vanek49)* 
+This page is contributed by: *[@Fred-Vatin](https://github.com/Fred-Vatin)*, *[@JEAYNE](https://github.com/JEAYNE)*, *[@Lindvorn](https://github.com/Lindvorn)*, *[@Malachiel87](https://github.com/Malachiel87)*, *[@Ofboir](https://github.com/Ofboir)*, *[@Percherie](https://github.com/Percherie)*, *[@PocketFR](https://github.com/PocketFR)*, *[@hayvan96](https://github.com/hayvan96)*, *[@lucasmz-dev](https://github.com/lucasmz-dev)*, *[@raphaeldore](https://github.com/raphaeldore)*, *[@revanmj](https://github.com/revanmj)*, *[@vanek49](https://github.com/vanek49)* 
 
 If you'd like to share your regex/workflow here, please check [this guide](https://github.com/aj3423/SpamBlocker/issues/249).
 
@@ -237,6 +237,48 @@ Based on the original French SIA workflow i converted it for make it work with i
 ```
 
 ## 🌐 INTERNATIONAL
+#### [Check SMS using Google Gemini](https://github.com/aj3423/SpamBlocker/issues/589)
+Here is the workflow I use to block SMS messages using gemini flash 3.5 :
+
+1. Create API key: https://aistudio.google.com/app/api-keys
+2. Replace the `_______YOUR_API_KEY________` below with your key
+```json{
+    "type": "QueryApi",
+    "id": 1,
+    "desc": "Gemini AI",
+    "actions": [
+        {
+            "type": "InterceptSms"
+        },
+        {
+            "type": "HttpDownload",
+            "method": 1,
+            "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent",
+            "header": "Content-Type: application/json\nx-goog-api-key: _______YOUR_API_KEY________",
+            "body": "{\n  \"systemInstruction\": {\n    \"parts\": [\n      {\n        \"text\": \"You are a strict categorization bot. You must respond with EXACTLY ONE WORD from this list: Political, Fraud, Survey, Marketing, or Valid. No explanations, no markdown, no punctuation.\"\n      }\n    ]\n  },\n  \"contents\": [\n    {\n      \"parts\": [\n        {\n          \"text\": \"Categorize this SMS message: {escape({sms})}\"\n        }\n      ]\n    }\n  ],\n  \"generationConfig\": {\n    \"temperature\": 0.0,\n    \"maxOutputTokens\": 150\n  }\n}",
+            "enableRetry": false,
+            "retryTimes": 0,
+            "retryDelayMs": 0
+        },
+        {
+            "type": "ParseQueryResult",
+            "negativeSig": "\"text\":\\s*\"(Political|Fraud|Survey|Marketing)",
+            "negativeFlags": 0,
+            "positiveSig": "\"text\":\\s*\"Valid",
+            "positiveFlags": 0,
+            "categorySig": "\"text\":\\s*\"([A-Za-z]+)",
+            "categoryFlags": 0,
+            "commentSig": "",
+            "commentFlags": 0,
+            "categoryMapping": ""
+        }
+    ],
+    "enabled": true
+}
+```
+3. Import the modified json into SpamBlocker:
+`Query API section -> New -> Import`
+
 #### [Block numbers from Maghreb](https://github.com/aj3423/SpamBlocker/issues/525)
 ```
 ^(\+|00)(212|213|216|218|222)\d+$
