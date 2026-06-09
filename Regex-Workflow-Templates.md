@@ -242,7 +242,8 @@ Here is the workflow I use to block SMS messages using gemini flash 3.5 :
 
 1. Create API key: https://aistudio.google.com/app/api-keys
 2. Replace the `_______YOUR_API_KEY________` below with your key
-```json{
+```json
+{
     "type": "QueryApi",
     "id": 1,
     "desc": "Gemini AI",
