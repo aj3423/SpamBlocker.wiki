@@ -35,7 +35,7 @@ More info: https://www.gov.br/anatel/pt-br/regulado/numeracao/telemarketing-ativ
 		},
 		{
 			"type": "ParseQueryResult",
-                        "strategy": "DirectVerdict",
+			"strategy": "DirectVerdict",
 			"negativeSig": "<div class=\"score negative\"><\/div>",
 			"negativeFlags": 5,
 			"positiveSig": "<div class=\"score positive\"><\/div>",
