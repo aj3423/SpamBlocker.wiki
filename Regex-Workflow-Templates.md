@@ -1,4 +1,4 @@
-This page is contributed by: *[@Fred-Vatin](https://github.com/Fred-Vatin)*, *[@JEAYNE](https://github.com/JEAYNE)*, *[@Lindvorn](https://github.com/Lindvorn)*, *[@Malachiel87](https://github.com/Malachiel87)*, *[@Ofboir](https://github.com/Ofboir)*, *[@Percherie](https://github.com/Percherie)*, *[@PocketFR](https://github.com/PocketFR)*, *[@hayvan96](https://github.com/hayvan96)*, *[@lucasmz-dev](https://github.com/lucasmz-dev)*, *[@raphaeldore](https://github.com/raphaeldore)*, *[@revanmj](https://github.com/revanmj)*, *[@vanek49](https://github.com/vanek49)* 
+This page is contributed by: *[@Fred-Vatin](https://github.com/Fred-Vatin)*, *[@JEAYNE](https://github.com/JEAYNE)*, *[@Lindvorn](https://github.com/Lindvorn)*, *[@Malachiel87](https://github.com/Malachiel87)*, *[@Ofboir](https://github.com/Ofboir)*, *[@Percherie](https://github.com/Percherie)*, *[@PocketFR](https://github.com/PocketFR)*, *[@hayvan96](https://github.com/hayvan96)*, *[@kamanrique](https://github.com/kamanrique)*, *[@lucasmz-dev](https://github.com/lucasmz-dev)*, *[@raphaeldore](https://github.com/raphaeldore)*, *[@revanmj](https://github.com/revanmj)*, *[@vanek49](https://github.com/vanek49)* 
 
 If you'd like to share your regex/workflow here, please check [this guide](https://github.com/aj3423/SpamBlocker/issues/249).
 
@@ -14,6 +14,83 @@ If you'd like to share your regex/workflow here, please check [this guide](https
 > 🇧🇷 Certifique-se que a opção "Número bruto" está ativada nas flags de regex.
 
 More info: https://www.gov.br/anatel/pt-br/regulado/numeracao/telemarketing-ativo-prefixo-0303
+
+## 🇨🇴 Colombia
+#### [southamerica spam](https://github.com/aj3423/SpamBlocker/issues/631)
+```
+## 🇨🇴 Colombia — Common mobile spam prefixes
+
+Regex to block calls/SMS from common Colombian spam-call prefixes 
+(collections agencies, telemarketing, etc). Apply this under 
+"Number Rules", field type "Phone Number":
+
+^(302|323|324|325|326|350|351|352|353|354|355|356|357|358|359|360|
+361|362|363|364|365|366|367|368|369|370|371|372|373|374|375|376|
+377|378|379|380|381|382|383|384|385|386|387|388|389|310565).*
+
+Type: Blacklist / Block
+
+## ⚠️ Common mistakes when writing this rule (learned the hard way)
+
+1. **Wrong field mode**: if you enter this under "Contact Prefix" 
+   instead of "Phone Number", it matches against the saved contact 
+   name, not the incoming number — so it silently never blocks 
+   unknown callers.
+
+2. **Comma-separated lists don't work the same in every field.** 
+   The "Phone Number" field treats the whole box as ONE regex — 
+   commas are literal characters, not an OR-list separator. Use 
+   real alternation with `|` inside `(...)` instead, as shown above. 
+   (The "Contact Prefix" field does support comma-separated literal 
+   prefixes, which is a different behavior — easy to mix up.)
+
+3. **`*` needs a `.` before it.** `323*` in regex means "zero or 
+   more repetitions of 3", not "323 followed by anything". Use 
+   `323.*` instead — or in this case, just group everything with `|` 
+   as above and add a single trailing `.*`.
+
+4. Test with "Rule Test" using a full local number 
+   (e.g. 3241234567) before relying on it — the built-in tester 
+   shows exactly which rule (if any) matched.
+
+---
+
+## 🇨🇴 Colombia — Prefijos de spam móvil comunes
+
+Expresión regular para bloquear llamadas/SMS de prefijos comunes de 
+spam en Colombia (cobranzas, telemercadeo, etc). Aplícala en 
+"Reglas de número", campo tipo "Número de Teléfono":
+
+^(302|323|324|325|326|350|351|352|353|354|355|356|357|358|359|360|
+361|362|363|364|365|366|367|368|369|370|371|372|373|374|375|376|
+377|378|379|380|381|382|383|384|385|386|387|388|389|310565).*
+
+Tipo: Bloquear
+
+## ⚠️ Errores comunes al escribir esta regla (aprendidos a las malas)
+
+1. **Campo equivocado**: si la escribes en "Prefijo de Contacto" en 
+   vez de "Número de Teléfono", compara contra el nombre guardado 
+   del contacto, no contra el número entrante — así que nunca 
+   bloquea a desconocidos, sin avisar.
+
+2. **Las listas separadas por comas no funcionan igual en todos los 
+   campos.** El campo "Número de Teléfono" trata todo el cuadro de 
+   texto como UNA sola expresión regular — las comas son caracteres 
+   literales, no un separador de lista OR. Usa alternancia real con 
+   `|` dentro de `(...)`, como arriba. (El campo "Prefijo de 
+   Contacto" sí soporta listas separadas por comas — es un 
+   comportamiento distinto, fácil de confundir.)
+
+3. **El `*` necesita un `.` antes.** `323*` en regex significa "cero 
+   o más repeticiones de 3", no "323 seguido de cualquier cosa". Usa 
+   `323.*` en su lugar — o en este caso, agrupa todo con `|` como 
+   arriba y añade un solo `.*` al final.
+
+4. Prueba con "Prueba de reglas" usando un número local completo 
+   (ej. 3241234567) antes de confiar en la regla — el probador 
+   integrado muestra exactamente qué regla (si alguna) coincidió.
+```
 
 ## 🇫🇷 France
 #### [Query API: Dois-je répondre?](https://github.com/aj3423/SpamBlocker/issues/528)
