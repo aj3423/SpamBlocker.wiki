@@ -239,10 +239,7 @@ Based on the original French SIA workflow i converted it for make it work with i
 ```
 
 ## 🇵🇾 Paraguay
-#### [SPAM](https://github.com/aj3423/SpamBlocker/issues/633)
-**Lista Hũ** API integration
-
-
+#### [Lista Hũ API integration](https://github.com/aj3423/SpamBlocker/issues/633)
 ```json
 {
     "type": "QueryApi",
