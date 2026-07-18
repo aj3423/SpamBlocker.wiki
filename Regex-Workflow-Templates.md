@@ -2,59 +2,6 @@ This page is contributed by: *[@Fred-Vatin](https://github.com/Fred-Vatin)*, *[@
 
 If you'd like to share your regex/workflow here, please check [this guide](https://github.com/aj3423/SpamBlocker/issues/249).
 
-## Paraguay
-#### [Description](https://github.com/aj3423/SpamBlocker/issues/633)
-**Lista Hũ** API integration
-
-
-```json
-{
-    "type": "QueryApi",
-    "id": 1,
-    "desc": "LISTAHU",
-    "actions": [
-        {
-            "type": "ParseIncomingNumber",
-            "numberFilter": ".*",
-            "forwardType": 0
-        },
-        {
-            "type": "HttpDownload",
-            "method": 0,
-            "url": "https://listahu.org/api/v1/denuncias/?numero={number}",
-            "header": "",
-            "body": "",
-            "enableRetry": false,
-            "retryTimes": 0,
-            "retryDelayMs": 0
-        },
-        {
-            "type": "ParseQueryResult",
-            "strategy": "DirectVerdict",
-            "negativeSig": "\"numero\":.\"(.+?)\"",
-            "negativeFlags": 0,
-            "positiveSig": "",
-            "positiveFlags": 0,
-            "negativeFormula": null,
-            "positiveFormula": null,
-            "categorySig": "\"tipo\":.\"(.+?)\"",
-            "categoryFlags": 0,
-            "commentSig": "\"desc\":.\"(.+?)\"",
-            "commentFlags": 0,
-            "categoryMapping": ""
-        },
-        {
-            "type": "FilterSpamResult"
-        },
-        {
-            "type": "ImportToSpamDB",
-            "importReason": "Manually"
-        }
-    ],
-    "enabled": true
-}
-```
-
 ## 🇧🇷 Brazil
 #### [Telemarketing prefix](https://github.com/aj3423/SpamBlocker/issues/420)
 ```regex
@@ -278,6 +225,59 @@ Based on the original French SIA workflow i converted it for make it work with i
             "positiveFlags": 5,
             "categorySig": "Kategoria[\\S\\s]*\\dx ([a-zA-Z0-9' ]+)</li>",
             "categoryFlags": 1029
+        },
+        {
+            "type": "FilterSpamResult"
+        },
+        {
+            "type": "ImportToSpamDB",
+            "importReason": "Manually"
+        }
+    ],
+    "enabled": true
+}
+```
+
+## 🇵🇾 Paraguay
+#### [SPAM](https://github.com/aj3423/SpamBlocker/issues/633)
+**Lista Hũ** API integration
+
+
+```json
+{
+    "type": "QueryApi",
+    "id": 1,
+    "desc": "LISTAHU",
+    "actions": [
+        {
+            "type": "ParseIncomingNumber",
+            "numberFilter": ".*",
+            "forwardType": 0
+        },
+        {
+            "type": "HttpDownload",
+            "method": 0,
+            "url": "https://listahu.org/api/v1/denuncias/?numero={number}",
+            "header": "",
+            "body": "",
+            "enableRetry": false,
+            "retryTimes": 0,
+            "retryDelayMs": 0
+        },
+        {
+            "type": "ParseQueryResult",
+            "strategy": "DirectVerdict",
+            "negativeSig": "\"numero\":.\"(.+?)\"",
+            "negativeFlags": 0,
+            "positiveSig": "",
+            "positiveFlags": 0,
+            "negativeFormula": null,
+            "positiveFormula": null,
+            "categorySig": "\"tipo\":.\"(.+?)\"",
+            "categoryFlags": 0,
+            "commentSig": "\"desc\":.\"(.+?)\"",
+            "commentFlags": 0,
+            "categoryMapping": ""
         },
         {
             "type": "FilterSpamResult"
