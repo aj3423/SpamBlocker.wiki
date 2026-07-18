@@ -1,6 +1,59 @@
-This page is contributed by: *[@Fred-Vatin](https://github.com/Fred-Vatin)*, *[@JEAYNE](https://github.com/JEAYNE)*, *[@Lindvorn](https://github.com/Lindvorn)*, *[@Malachiel87](https://github.com/Malachiel87)*, *[@Ofboir](https://github.com/Ofboir)*, *[@Percherie](https://github.com/Percherie)*, *[@PocketFR](https://github.com/PocketFR)*, *[@hayvan96](https://github.com/hayvan96)*, *[@kamanrique](https://github.com/kamanrique)*, *[@lucasmz-dev](https://github.com/lucasmz-dev)*, *[@raphaeldore](https://github.com/raphaeldore)*, *[@revanmj](https://github.com/revanmj)*, *[@vanek49](https://github.com/vanek49)* 
+This page is contributed by: *[@Fred-Vatin](https://github.com/Fred-Vatin)*, *[@JEAYNE](https://github.com/JEAYNE)*, *[@Lindvorn](https://github.com/Lindvorn)*, *[@Malachiel87](https://github.com/Malachiel87)*, *[@Ofboir](https://github.com/Ofboir)*, *[@Percherie](https://github.com/Percherie)*, *[@PocketFR](https://github.com/PocketFR)*, *[@emrocode](https://github.com/emrocode)*, *[@hayvan96](https://github.com/hayvan96)*, *[@kamanrique](https://github.com/kamanrique)*, *[@lucasmz-dev](https://github.com/lucasmz-dev)*, *[@raphaeldore](https://github.com/raphaeldore)*, *[@revanmj](https://github.com/revanmj)*, *[@vanek49](https://github.com/vanek49)* 
 
 If you'd like to share your regex/workflow here, please check [this guide](https://github.com/aj3423/SpamBlocker/issues/249).
+
+## Paraguay
+#### [Description](https://github.com/aj3423/SpamBlocker/issues/633)
+**Lista Hũ** API integration
+
+
+```json
+{
+    "type": "QueryApi",
+    "id": 1,
+    "desc": "LISTAHU",
+    "actions": [
+        {
+            "type": "ParseIncomingNumber",
+            "numberFilter": ".*",
+            "forwardType": 0
+        },
+        {
+            "type": "HttpDownload",
+            "method": 0,
+            "url": "https://listahu.org/api/v1/denuncias/?numero={number}",
+            "header": "",
+            "body": "",
+            "enableRetry": false,
+            "retryTimes": 0,
+            "retryDelayMs": 0
+        },
+        {
+            "type": "ParseQueryResult",
+            "strategy": "DirectVerdict",
+            "negativeSig": "\"numero\":.\"(.+?)\"",
+            "negativeFlags": 0,
+            "positiveSig": "",
+            "positiveFlags": 0,
+            "negativeFormula": null,
+            "positiveFormula": null,
+            "categorySig": "\"tipo\":.\"(.+?)\"",
+            "categoryFlags": 0,
+            "commentSig": "\"desc\":.\"(.+?)\"",
+            "commentFlags": 0,
+            "categoryMapping": ""
+        },
+        {
+            "type": "FilterSpamResult"
+        },
+        {
+            "type": "ImportToSpamDB",
+            "importReason": "Manually"
+        }
+    ],
+    "enabled": true
+}
+```
 
 ## 🇧🇷 Brazil
 #### [Telemarketing prefix](https://github.com/aj3423/SpamBlocker/issues/420)
