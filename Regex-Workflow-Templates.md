@@ -1,4 +1,4 @@
-This page is contributed by: *[@Fred-Vatin](https://github.com/Fred-Vatin)*, *[@JEAYNE](https://github.com/JEAYNE)*, *[@Lindvorn](https://github.com/Lindvorn)*, *[@Malachiel87](https://github.com/Malachiel87)*, *[@Ofboir](https://github.com/Ofboir)*, *[@Percherie](https://github.com/Percherie)*, *[@PocketFR](https://github.com/PocketFR)*, *[@emrocode](https://github.com/emrocode)*, *[@hayvan96](https://github.com/hayvan96)*, *[@kamanrique](https://github.com/kamanrique)*, *[@lucasmz-dev](https://github.com/lucasmz-dev)*, *[@raphaeldore](https://github.com/raphaeldore)*, *[@revanmj](https://github.com/revanmj)*, *[@vanek49](https://github.com/vanek49)* 
+This page is contributed by: *[@Fred-Vatin](https://github.com/Fred-Vatin)*, *[@JEAYNE](https://github.com/JEAYNE)*, *[@Lindvorn](https://github.com/Lindvorn)*, *[@Malachiel87](https://github.com/Malachiel87)*, *[@Ofboir](https://github.com/Ofboir)*, *[@Percherie](https://github.com/Percherie)*, *[@PocketFR](https://github.com/PocketFR)*, *[@aj3423](https://github.com/aj3423)*, *[@emrocode](https://github.com/emrocode)*, *[@hayvan96](https://github.com/hayvan96)*, *[@kamanrique](https://github.com/kamanrique)*, *[@lucasmz-dev](https://github.com/lucasmz-dev)*, *[@raphaeldore](https://github.com/raphaeldore)*, *[@revanmj](https://github.com/revanmj)*, *[@vanek49](https://github.com/vanek49)* 
 
 If you'd like to share your regex/workflow here, please check [this guide](https://github.com/aj3423/SpamBlocker/issues/249).
 
@@ -363,6 +363,18 @@ Based on the original French SIA workflow i converted it for make it work with i
     "enabled": true
 }
 ```
+
+## 🇺🇸 US
+#### [Toll-free](https://github.com/aj3423/SpamBlocker/issues/676)
+Import this regex to block toll-free numbers.
+```
+{
+    "pattern": "(800|888|877|866|855|844|833).{7}",
+    "patternFlags": 8192,
+    "description": "toll-free"
+}
+```
+The flag `Ignore Country Code` strips leading +, 1 and 0s automatically.
 
 ## 🌐 INTERNATIONAL
 #### [Check SMS using Google Gemini](https://github.com/aj3423/SpamBlocker/issues/589)
