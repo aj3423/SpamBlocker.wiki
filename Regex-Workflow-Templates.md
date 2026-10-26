@@ -1,4 +1,4 @@
-This page is contributed by: *[@Fred-Vatin](https://github.com/Fred-Vatin)*, *[@JEAYNE](https://github.com/JEAYNE)*, *[@Lindvorn](https://github.com/Lindvorn)*, *[@Malachiel87](https://github.com/Malachiel87)*, *[@Ofboir](https://github.com/Ofboir)*, *[@Percherie](https://github.com/Percherie)*, *[@PocketFR](https://github.com/PocketFR)*, *[@aj3423](https://github.com/aj3423)*, *[@emrocode](https://github.com/emrocode)*, *[@hayvan96](https://github.com/hayvan96)*, *[@kamanrique](https://github.com/kamanrique)*, *[@lucasmz-dev](https://github.com/lucasmz-dev)*, *[@raphaeldore](https://github.com/raphaeldore)*, *[@revanmj](https://github.com/revanmj)*, *[@vanek49](https://github.com/vanek49)* 
+This page is contributed by: *[@Fred-Vatin](https://github.com/Fred-Vatin)*, *[@JEAYNE](https://github.com/JEAYNE)*, *[@Lindvorn](https://github.com/Lindvorn)*, *[@Malachiel87](https://github.com/Malachiel87)*, *[@Ofboir](https://github.com/Ofboir)*, *[@Percherie](https://github.com/Percherie)*, *[@PocketFR](https://github.com/PocketFR)*, *[@ToastedExplosve2134](https://github.com/ToastedExplosve2134)*, *[@aj3423](https://github.com/aj3423)*, *[@emrocode](https://github.com/emrocode)*, *[@hayvan96](https://github.com/hayvan96)*, *[@kamanrique](https://github.com/kamanrique)*, *[@lucasmz-dev](https://github.com/lucasmz-dev)*, *[@raphaeldore](https://github.com/raphaeldore)*, *[@revanmj](https://github.com/revanmj)*, *[@vanek49](https://github.com/vanek49)* 
 
 If you'd like to share your regex/workflow here, please check [this guide](https://github.com/aj3423/SpamBlocker/issues/249).
 
@@ -90,6 +90,48 @@ Tipo: Bloquear
 4. Prueba con "Prueba de reglas" usando un número local completo 
    (ej. 3241234567) antes de confiar en la regla — el probador 
    integrado muestra exactamente qué regla (si alguna) coincidió.
+```
+
+## 🇪🇸
+#### [Lista Spam España / Spain Spam List](https://github.com/aj3423/SpamBlocker/issues/698)
+```json
+{
+    "id": 2,
+    "desc": "Lista Spam España",
+    "trigger": {
+        "type": "Schedule",
+        "enabled": true,
+        "schedule": {
+            "type": "Daily",
+            "time": {
+                "hour": 20,
+                "min": 0
+            }
+        },
+        "workUUID": "d2be209a-6748-45bd-9dc6-4462400b7f65"
+    },
+    "actions": [
+        {
+            "type": "HttpDownload",
+            "method": 0,
+            "url": "https://raw.codeberg.page/mv12star/lista-telefonos-spam/@main/numeros_spam_blocker.txt",
+            "header": "",
+            "body": "",
+            "enableRetry": true,
+            "retryTimes": 2,
+            "retryDelayMs": 200
+        },
+        {
+            "type": "ParseCSV",
+            "columnMapping": "{}"
+        },
+        {
+            "type": "ImportToSpamDB",
+            "importReason": "Manually"
+        }
+    ],
+    "customTags": {}
+}
 ```
 
 ## 🇫🇷 France
