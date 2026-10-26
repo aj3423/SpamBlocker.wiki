@@ -92,7 +92,7 @@ Tipo: Bloquear
    integrado muestra exactamente qué regla (si alguna) coincidió.
 ```
 
-## 🇪🇸
+## 🇪🇸 Spain
 #### [Lista Spam España / Spain Spam List](https://github.com/aj3423/SpamBlocker/issues/698)
 ```json
 {
