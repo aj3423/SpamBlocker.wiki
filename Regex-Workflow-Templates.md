@@ -1,4 +1,4 @@
-This page is contributed by: *[@Fred-Vatin](https://github.com/Fred-Vatin)*, *[@JEAYNE](https://github.com/JEAYNE)*, *[@Lindvorn](https://github.com/Lindvorn)*, *[@Malachiel87](https://github.com/Malachiel87)*, *[@Ofboir](https://github.com/Ofboir)*, *[@Percherie](https://github.com/Percherie)*, *[@PocketFR](https://github.com/PocketFR)*, *[@ToastedExplosve2134](https://github.com/ToastedExplosve2134)*, *[@aj3423](https://github.com/aj3423)*, *[@emrocode](https://github.com/emrocode)*, *[@hayvan96](https://github.com/hayvan96)*, *[@kamanrique](https://github.com/kamanrique)*, *[@lucasmz-dev](https://github.com/lucasmz-dev)*, *[@raphaeldore](https://github.com/raphaeldore)*, *[@revanmj](https://github.com/revanmj)*, *[@vanek49](https://github.com/vanek49)* 
+This page is contributed by: *[@Fred-Vatin](https://github.com/Fred-Vatin)*, *[@JEAYNE](https://github.com/JEAYNE)*, *[@Lindvorn](https://github.com/Lindvorn)*, *[@Malachiel87](https://github.com/Malachiel87)*, *[@Ofboir](https://github.com/Ofboir)*, *[@Percherie](https://github.com/Percherie)*, *[@PocketFR](https://github.com/PocketFR)*, *[@ToastedExplosve2134](https://github.com/ToastedExplosve2134)*, *[@aj3423](https://github.com/aj3423)*, *[@emrocode](https://github.com/emrocode)*, *[@hayvan96](https://github.com/hayvan96)*, *[@kamanrique](https://github.com/kamanrique)*, *[@lucasmz-dev](https://github.com/lucasmz-dev)*, *[@markus-wa](https://github.com/markus-wa)*, *[@raphaeldore](https://github.com/raphaeldore)*, *[@revanmj](https://github.com/revanmj)*, *[@vanek49](https://github.com/vanek49)* 
 
 If you'd like to share your regex/workflow here, please check [this guide](https://github.com/aj3423/SpamBlocker/issues/249).
 
@@ -200,6 +200,57 @@ En ajoutant cette RegEx, tous ces numéros sont bloqués. Ils sont responsables 
 
 Source:  This [pdf](https://www.arcep.fr/uploads/tx_gsavis/22-1583.pdf) published by ARCEP.
 Jump to: Annexe N°1, Chapter 2.3.7 "Conditions spécifiques aux numéros polyvalents vérifiés", Page 23/65.
+
+## 🇬🇧 UK / 🌐 INTERNATIONAL
+#### [IPQS / ipqualityscore.com](https://github.com/aj3423/SpamBlocker/issues/700)
+This specific setup is for UK numbers, but IPQS can do other countries too
+
+```json
+{
+  "type": "QueryApi",
+  "id": 1,
+  "desc": "IPQS Phone Validation",
+  "actions": [
+    {
+      "type": "ParseIncomingNumber",
+      "numberFilter": "^(?:\\+44|0044|44|0)[\\s.-]?\\d(?:[\\s.-]?\\d){9}$"
+    },
+    {
+      "type": "HttpDownload",
+      "method": 0,
+      "url": "https://www.ipqualityscore.com/api/json/phone?phone={number}&country=GB",
+      "header": "IPQS-KEY: _______YOUR_IPQS_API_KEY________",
+      "body": "",
+      "enableRetry": false,
+      "retryTimes": 0,
+      "retryDelayMs": 0
+    },
+    {
+      "type": "ParseQueryResult",
+      "strategy": "DirectVerdict",
+      "negativeSig": "\"spammer\":\\s*true|\"recent_abuse\":\\s*true|\"risky\":\\s*true|\"fraud_score\":\\s*(?:100|7[5-9]|[89]\\d)",
+      "negativeFlags": 0,
+      "positiveSig": "\"success\":\\s*true",
+      "positiveFlags": 0,
+      "negativeFormula": null,
+      "positiveFormula": null,
+      "categorySig": "\"(spammer|recent_abuse|VOIP|prepaid|risky)\":\\s*true",
+      "categoryFlags": 0,
+      "commentSig": "\"carrier\":\\s*\"([^\"]+)\"",
+      "commentFlags": 0,
+      "categoryMapping": "{\"spammer\":\"Spammer\",\"recent_abuse\":\"Recent abuse\",\"VOIP\":\"VoIP\",\"prepaid\":\"Prepaid\",\"risky\":\"Risky\"}"
+    },
+    {
+      "type": "FilterSpamResult"
+    },
+    {
+      "type": "ImportToSpamDB",
+      "importReason": "Manually"
+    }
+  ],
+  "enabled": true
+}
+```
 
 ## 🇮🇹 Italy
 #### [SIA (Chi le ha chiamato)](https://github.com/aj3423/SpamBlocker/issues/342)
