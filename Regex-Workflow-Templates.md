@@ -92,48 +92,6 @@ Tipo: Bloquear
    integrado muestra exactamente qué regla (si alguna) coincidió.
 ```
 
-## 🇪🇸 Spain
-#### [Lista Spam España / Spain Spam List](https://github.com/aj3423/SpamBlocker/issues/698)
-```json
-{
-    "id": 2,
-    "desc": "Lista Spam España",
-    "trigger": {
-        "type": "Schedule",
-        "enabled": true,
-        "schedule": {
-            "type": "Daily",
-            "time": {
-                "hour": 20,
-                "min": 0
-            }
-        },
-        "workUUID": "d2be209a-6748-45bd-9dc6-4462400b7f65"
-    },
-    "actions": [
-        {
-            "type": "HttpDownload",
-            "method": 0,
-            "url": "https://raw.codeberg.page/mv12star/lista-telefonos-spam/@main/numeros_spam_blocker.txt",
-            "header": "",
-            "body": "",
-            "enableRetry": true,
-            "retryTimes": 2,
-            "retryDelayMs": 200
-        },
-        {
-            "type": "ParseCSV",
-            "columnMapping": "{}"
-        },
-        {
-            "type": "ImportToSpamDB",
-            "importReason": "Manually"
-        }
-    ],
-    "customTags": {}
-}
-```
-
 ## 🇫🇷 France
 #### [Query API: Dois-je répondre?](https://github.com/aj3423/SpamBlocker/issues/528)
 ```json
@@ -200,274 +158,6 @@ En ajoutant cette RegEx, tous ces numéros sont bloqués. Ils sont responsables 
 
 Source:  This [pdf](https://www.arcep.fr/uploads/tx_gsavis/22-1583.pdf) published by ARCEP.
 Jump to: Annexe N°1, Chapter 2.3.7 "Conditions spécifiques aux numéros polyvalents vérifiés", Page 23/65.
-
-## 🇬🇧 UK
-#### [IPQS / ipqualityscore.com](https://github.com/aj3423/SpamBlocker/issues/700)
-This specific setup is for UK numbers, but IPQS can do other countries too
-
-```json
-{
-  "type": "QueryApi",
-  "id": 1,
-  "desc": "IPQS Phone Validation",
-  "actions": [
-    {
-      "type": "ParseIncomingNumber",
-      "numberFilter": "^(?:\\+44|0044|44|0)[\\s.-]?\\d(?:[\\s.-]?\\d){9}$"
-    },
-    {
-      "type": "HttpDownload",
-      "method": 0,
-      "url": "https://www.ipqualityscore.com/api/json/phone?phone={number}&country=GB",
-      "header": "IPQS-KEY: _______YOUR_IPQS_API_KEY________",
-      "body": "",
-      "enableRetry": false,
-      "retryTimes": 0,
-      "retryDelayMs": 0
-    },
-    {
-      "type": "ParseQueryResult",
-      "strategy": "DirectVerdict",
-      "negativeSig": "\"spammer\":\\s*true|\"recent_abuse\":\\s*true|\"risky\":\\s*true|\"fraud_score\":\\s*(?:100|7[5-9]|[89]\\d)",
-      "negativeFlags": 0,
-      "positiveSig": "\"success\":\\s*true",
-      "positiveFlags": 0,
-      "negativeFormula": null,
-      "positiveFormula": null,
-      "categorySig": "\"(spammer|recent_abuse|VOIP|prepaid|risky)\":\\s*true",
-      "categoryFlags": 0,
-      "commentSig": "\"carrier\":\\s*\"([^\"]+)\"",
-      "commentFlags": 0,
-      "categoryMapping": "{\"spammer\":\"Spammer\",\"recent_abuse\":\"Recent abuse\",\"VOIP\":\"VoIP\",\"prepaid\":\"Prepaid\",\"risky\":\"Risky\"}"
-    },
-    {
-      "type": "FilterSpamResult"
-    },
-    {
-      "type": "ImportToSpamDB",
-      "importReason": "Manually"
-    }
-  ],
-  "enabled": true
-}
-```
-
-## 🇮🇹 Italy
-#### [SIA (Chi le ha chiamato)](https://github.com/aj3423/SpamBlocker/issues/342)
-Based on the original French SIA workflow i converted it for make it work with italy numbers (Chi le ha chiamato)
-```
-{
-    "id": 6,
-    "desc": "SIA Italy",
-    "actions": [
-        {
-            "type": "ParseIncomingNumber",
-            "numberFilter": ".*"
-        },
-        {
-            "type": "HttpDownload",
-            "method": 0,
-            "url": "https://www.chistachiamando.it/numero-telefono/{domestic}",
-            "header": "",
-            "body": ""
-        },
-        {
-            "type": "ParseQueryResult",
-            "negativeSig": "\\dx negativa",
-            "negativeFlags": 5,
-            "positiveSig": "\\dx positiva",
-            "positiveFlags": 5,
-            "categorySig": "NEGATIVA ([A-Z]+)",
-            "categoryFlags": 1029
-        },
-        {
-            "type": "FilterSpamResult"
-        },
-        {
-            "type": "ImportToSpamDB",
-            "importReason": "Manually"
-        }
-    ],
-    "enabled": true
-}
-```
-
-## 🇵🇱 Poland
-#### [odebractelefon.pl integration](https://github.com/aj3423/SpamBlocker/issues/352)
-```
-{
-    "id": 1,
-    "desc": "odebractelefon.pl",
-    "actions": [
-        {
-            "type": "ParseIncomingNumber",
-            "numberFilter": ".*"
-        },
-        {
-            "type": "HttpDownload",
-            "method": 0,
-            "url": "https://www.odebractelefon.pl/numer-telefonu/{domestic}",
-            "header": "",
-            "body": ""
-        },
-        {
-            "type": "ParseQueryResult",
-            "negativeSig": "\\dx negatywna",
-            "negativeFlags": 5,
-            "positiveSig": "\\dx pozytywna",
-            "positiveFlags": 5,
-            "categorySig": "Kategoria[\\S\\s]*\\dx ([a-zA-Z0-9' ]+)</li>",
-            "categoryFlags": 1029
-        },
-        {
-            "type": "FilterSpamResult"
-        },
-        {
-            "type": "ImportToSpamDB",
-            "importReason": "Manually"
-        }
-    ],
-    "enabled": true
-}
-```
-
-## 🇵🇾 Paraguay
-#### [Lista Hũ API integration](https://github.com/aj3423/SpamBlocker/issues/633)
-```json
-{
-    "type": "QueryApi",
-    "id": 1,
-    "desc": "LISTAHU",
-    "actions": [
-        {
-            "type": "ParseIncomingNumber",
-            "numberFilter": ".*",
-            "forwardType": 0
-        },
-        {
-            "type": "HttpDownload",
-            "method": 0,
-            "url": "https://listahu.org/api/v1/denuncias/?numero={number}",
-            "header": "",
-            "body": "",
-            "enableRetry": false,
-            "retryTimes": 0,
-            "retryDelayMs": 0
-        },
-        {
-            "type": "ParseQueryResult",
-            "strategy": "DirectVerdict",
-            "negativeSig": "\"numero\":.\"(.+?)\"",
-            "negativeFlags": 0,
-            "positiveSig": "",
-            "positiveFlags": 0,
-            "negativeFormula": null,
-            "positiveFormula": null,
-            "categorySig": "\"tipo\":.\"(.+?)\"",
-            "categoryFlags": 0,
-            "commentSig": "\"desc\":.\"(.+?)\"",
-            "commentFlags": 0,
-            "categoryMapping": ""
-        },
-        {
-            "type": "FilterSpamResult"
-        },
-        {
-            "type": "ImportToSpamDB",
-            "importReason": "Manually"
-        }
-    ],
-    "enabled": true
-}
-```
-
-## 🇺🇦 Ukraine
-#### [telefonnyjdovidnyk](https://github.com/aj3423/SpamBlocker/issues/450)
-```
-{
-    "id": 6,
-    "desc": "[www.telefonnyjdovidnyk.com.ua](http://www.telefonnyjdovidnyk.com.ua/)",
-    "actions": [
-        {
-            "type": "ParseIncomingNumber",
-            "numberFilter": "\\d+"
-        },
-        {
-            "type": "HttpDownload",
-            "method": 0,
-            "url": "[https://www.telefonnyjdovidnyk.com.ua/nomer/{number](https://www.telefonnyjdovidnyk.com.ua/nomer/%7Bnumber)}",
-            "header": "",
-            "body": ""
-        },
-        {
-            "type": "ParseQueryResult",
-            "negativeSig": "Ступінь небезпеки.*((?:7|8|9|10)\\d) %</span>",
-            "negativeFlags": 5,
-            "positiveSig": "Ступінь небезпеки.*((?:0|1|2)?\\d) %</span>",
-            "positiveFlags": 5
-        },
-        {
-            "type": "FilterSpamResult"
-        },
-        {
-            "type": "ImportToSpamDB",
-            "importReason": "Manually"
-        }
-    ],
-    "enabled": true
-}
-```
-
-#### [Callfilter API request](https://github.com/aj3423/SpamBlocker/issues/434)
-```
-{
-    "id": 5,
-    "desc": "CallFilter",
-    "actions": [
-        {
-            "type": "ParseIncomingNumber",
-            "numberFilter": ".*"
-        },
-        {
-            "type": "HttpDownload",
-            "method": 0,
-            "url": "https://callfilter.app/{number}",
-            "header": "",
-            "body": ""
-        },
-        {
-            "type": "ParseQueryResult",
-            "negativeSig": "\\dx негативні",
-            "negativeFlags": 5,
-            "positiveSig": "\\dx позитивні",
-            "positiveFlags": 5,
-            "categorySig": "Categories.*?\\d+x ([a-zA-Zа-яА-Я0-9' ]+)</li>",
-            "categoryFlags": 1029,
-            "categoryMapping": ""
-        },
-        {
-            "type": "FilterSpamResult"
-        },
-        {
-            "type": "ImportToSpamDB",
-            "importReason": "Manually"
-        }
-    ],
-    "enabled": true
-}
-```
-
-## 🇺🇸 US
-#### [Toll-free](https://github.com/aj3423/SpamBlocker/issues/676)
-Import this regex to block toll-free numbers.
-```
-{
-    "pattern": "(800|888|877|866|855|844|833).{7}",
-    "patternFlags": 8192,
-    "description": "toll-free"
-}
-```
-The flag `Ignore Country Code` strips leading +, 1 and 0s automatically.
 
 ## 🌐 INTERNATIONAL
 #### [Check SMS using Google Gemini](https://github.com/aj3423/SpamBlocker/issues/589)
@@ -615,3 +305,313 @@ Use Tellows API (You can adjust the domain name to your country)
 	"enabled": true
 }
 ```
+
+## 🇮🇹 Italy
+#### [SIA (Chi le ha chiamato)](https://github.com/aj3423/SpamBlocker/issues/342)
+Based on the original French SIA workflow i converted it for make it work with italy numbers (Chi le ha chiamato)
+```
+{
+    "id": 6,
+    "desc": "SIA Italy",
+    "actions": [
+        {
+            "type": "ParseIncomingNumber",
+            "numberFilter": ".*"
+        },
+        {
+            "type": "HttpDownload",
+            "method": 0,
+            "url": "https://www.chistachiamando.it/numero-telefono/{domestic}",
+            "header": "",
+            "body": ""
+        },
+        {
+            "type": "ParseQueryResult",
+            "negativeSig": "\\dx negativa",
+            "negativeFlags": 5,
+            "positiveSig": "\\dx positiva",
+            "positiveFlags": 5,
+            "categorySig": "NEGATIVA ([A-Z]+)",
+            "categoryFlags": 1029
+        },
+        {
+            "type": "FilterSpamResult"
+        },
+        {
+            "type": "ImportToSpamDB",
+            "importReason": "Manually"
+        }
+    ],
+    "enabled": true
+}
+```
+
+## 🇵🇾 Paraguay
+#### [Lista Hũ API integration](https://github.com/aj3423/SpamBlocker/issues/633)
+```json
+{
+    "type": "QueryApi",
+    "id": 1,
+    "desc": "LISTAHU",
+    "actions": [
+        {
+            "type": "ParseIncomingNumber",
+            "numberFilter": ".*",
+            "forwardType": 0
+        },
+        {
+            "type": "HttpDownload",
+            "method": 0,
+            "url": "https://listahu.org/api/v1/denuncias/?numero={number}",
+            "header": "",
+            "body": "",
+            "enableRetry": false,
+            "retryTimes": 0,
+            "retryDelayMs": 0
+        },
+        {
+            "type": "ParseQueryResult",
+            "strategy": "DirectVerdict",
+            "negativeSig": "\"numero\":.\"(.+?)\"",
+            "negativeFlags": 0,
+            "positiveSig": "",
+            "positiveFlags": 0,
+            "negativeFormula": null,
+            "positiveFormula": null,
+            "categorySig": "\"tipo\":.\"(.+?)\"",
+            "categoryFlags": 0,
+            "commentSig": "\"desc\":.\"(.+?)\"",
+            "commentFlags": 0,
+            "categoryMapping": ""
+        },
+        {
+            "type": "FilterSpamResult"
+        },
+        {
+            "type": "ImportToSpamDB",
+            "importReason": "Manually"
+        }
+    ],
+    "enabled": true
+}
+```
+
+## 🇵🇱 Poland
+#### [odebractelefon.pl integration](https://github.com/aj3423/SpamBlocker/issues/352)
+```
+{
+    "id": 1,
+    "desc": "odebractelefon.pl",
+    "actions": [
+        {
+            "type": "ParseIncomingNumber",
+            "numberFilter": ".*"
+        },
+        {
+            "type": "HttpDownload",
+            "method": 0,
+            "url": "https://www.odebractelefon.pl/numer-telefonu/{domestic}",
+            "header": "",
+            "body": ""
+        },
+        {
+            "type": "ParseQueryResult",
+            "negativeSig": "\\dx negatywna",
+            "negativeFlags": 5,
+            "positiveSig": "\\dx pozytywna",
+            "positiveFlags": 5,
+            "categorySig": "Kategoria[\\S\\s]*\\dx ([a-zA-Z0-9' ]+)</li>",
+            "categoryFlags": 1029
+        },
+        {
+            "type": "FilterSpamResult"
+        },
+        {
+            "type": "ImportToSpamDB",
+            "importReason": "Manually"
+        }
+    ],
+    "enabled": true
+}
+```
+
+## 🇪🇸 Spain
+#### [Lista Spam España / Spain Spam List](https://github.com/aj3423/SpamBlocker/issues/698)
+```json
+{
+    "id": 2,
+    "desc": "Lista Spam España",
+    "trigger": {
+        "type": "Schedule",
+        "enabled": true,
+        "schedule": {
+            "type": "Daily",
+            "time": {
+                "hour": 20,
+                "min": 0
+            }
+        },
+        "workUUID": "d2be209a-6748-45bd-9dc6-4462400b7f65"
+    },
+    "actions": [
+        {
+            "type": "HttpDownload",
+            "method": 0,
+            "url": "https://raw.codeberg.page/mv12star/lista-telefonos-spam/@main/numeros_spam_blocker.txt",
+            "header": "",
+            "body": "",
+            "enableRetry": true,
+            "retryTimes": 2,
+            "retryDelayMs": 200
+        },
+        {
+            "type": "ParseCSV",
+            "columnMapping": "{}"
+        },
+        {
+            "type": "ImportToSpamDB",
+            "importReason": "Manually"
+        }
+    ],
+    "customTags": {}
+}
+```
+
+## 🇬🇧 UK
+#### [IPQS / ipqualityscore.com](https://github.com/aj3423/SpamBlocker/issues/700)
+This specific setup is for UK numbers, but IPQS can do other countries too
+
+```json
+{
+  "type": "QueryApi",
+  "id": 1,
+  "desc": "IPQS Phone Validation",
+  "actions": [
+    {
+      "type": "ParseIncomingNumber",
+      "numberFilter": "^(?:\\+44|0044|44|0)[\\s.-]?\\d(?:[\\s.-]?\\d){9}$"
+    },
+    {
+      "type": "HttpDownload",
+      "method": 0,
+      "url": "https://www.ipqualityscore.com/api/json/phone?phone={number}&country=GB",
+      "header": "IPQS-KEY: _______YOUR_IPQS_API_KEY________",
+      "body": "",
+      "enableRetry": false,
+      "retryTimes": 0,
+      "retryDelayMs": 0
+    },
+    {
+      "type": "ParseQueryResult",
+      "strategy": "DirectVerdict",
+      "negativeSig": "\"spammer\":\\s*true|\"recent_abuse\":\\s*true|\"risky\":\\s*true|\"fraud_score\":\\s*(?:100|7[5-9]|[89]\\d)",
+      "negativeFlags": 0,
+      "positiveSig": "\"success\":\\s*true",
+      "positiveFlags": 0,
+      "negativeFormula": null,
+      "positiveFormula": null,
+      "categorySig": "\"(spammer|recent_abuse|VOIP|prepaid|risky)\":\\s*true",
+      "categoryFlags": 0,
+      "commentSig": "\"carrier\":\\s*\"([^\"]+)\"",
+      "commentFlags": 0,
+      "categoryMapping": "{\"spammer\":\"Spammer\",\"recent_abuse\":\"Recent abuse\",\"VOIP\":\"VoIP\",\"prepaid\":\"Prepaid\",\"risky\":\"Risky\"}"
+    },
+    {
+      "type": "FilterSpamResult"
+    },
+    {
+      "type": "ImportToSpamDB",
+      "importReason": "Manually"
+    }
+  ],
+  "enabled": true
+}
+```
+
+## 🇺🇦 Ukraine
+#### [telefonnyjdovidnyk](https://github.com/aj3423/SpamBlocker/issues/450)
+```
+{
+    "id": 6,
+    "desc": "[www.telefonnyjdovidnyk.com.ua](http://www.telefonnyjdovidnyk.com.ua/)",
+    "actions": [
+        {
+            "type": "ParseIncomingNumber",
+            "numberFilter": "\\d+"
+        },
+        {
+            "type": "HttpDownload",
+            "method": 0,
+            "url": "[https://www.telefonnyjdovidnyk.com.ua/nomer/{number](https://www.telefonnyjdovidnyk.com.ua/nomer/%7Bnumber)}",
+            "header": "",
+            "body": ""
+        },
+        {
+            "type": "ParseQueryResult",
+            "negativeSig": "Ступінь небезпеки.*((?:7|8|9|10)\\d) %</span>",
+            "negativeFlags": 5,
+            "positiveSig": "Ступінь небезпеки.*((?:0|1|2)?\\d) %</span>",
+            "positiveFlags": 5
+        },
+        {
+            "type": "FilterSpamResult"
+        },
+        {
+            "type": "ImportToSpamDB",
+            "importReason": "Manually"
+        }
+    ],
+    "enabled": true
+}
+```
+
+#### [Callfilter API request](https://github.com/aj3423/SpamBlocker/issues/434)
+```
+{
+    "id": 5,
+    "desc": "CallFilter",
+    "actions": [
+        {
+            "type": "ParseIncomingNumber",
+            "numberFilter": ".*"
+        },
+        {
+            "type": "HttpDownload",
+            "method": 0,
+            "url": "https://callfilter.app/{number}",
+            "header": "",
+            "body": ""
+        },
+        {
+            "type": "ParseQueryResult",
+            "negativeSig": "\\dx негативні",
+            "negativeFlags": 5,
+            "positiveSig": "\\dx позитивні",
+            "positiveFlags": 5,
+            "categorySig": "Categories.*?\\d+x ([a-zA-Zа-яА-Я0-9' ]+)</li>",
+            "categoryFlags": 1029,
+            "categoryMapping": ""
+        },
+        {
+            "type": "FilterSpamResult"
+        },
+        {
+            "type": "ImportToSpamDB",
+            "importReason": "Manually"
+        }
+    ],
+    "enabled": true
+}
+```
+
+## 🇺🇸 US
+#### [Toll-free](https://github.com/aj3423/SpamBlocker/issues/676)
+Import this regex to block toll-free numbers.
+```
+{
+    "pattern": "(800|888|877|866|855|844|833).{7}",
+    "patternFlags": 8192,
+    "description": "toll-free"
+}
+```
+The flag `Ignore Country Code` strips leading +, 1 and 0s automatically.
