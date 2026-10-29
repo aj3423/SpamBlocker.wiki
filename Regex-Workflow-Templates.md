@@ -159,153 +159,6 @@ En ajoutant cette RegEx, tous ces numéros sont bloqués. Ils sont responsables 
 Source:  This [pdf](https://www.arcep.fr/uploads/tx_gsavis/22-1583.pdf) published by ARCEP.
 Jump to: Annexe N°1, Chapter 2.3.7 "Conditions spécifiques aux numéros polyvalents vérifiés", Page 23/65.
 
-## 🌐 INTERNATIONAL
-#### [Check SMS using Google Gemini](https://github.com/aj3423/SpamBlocker/issues/589)
-> [!WARNING]  
-> Charges will apply once the Gemini free tier quota is exceeded. This usually won't happen unless you get flooded with a massive number of messages
-
-Here is how to screen SMS messages using gemini flash 3.5 :
-
-1. Create API key: https://aistudio.google.com/app/api-keys
-2. Replace the `_______YOUR_API_KEY________` below with your key
-```json
-{
-    "type": "QueryApi",
-    "id": 1,
-    "desc": "Gemini AI",
-    "actions": [
-        {
-            "type": "InterceptSms"
-        },
-        {
-            "type": "HttpDownload",
-            "method": 1,
-            "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent",
-            "header": "Content-Type: application/json\nx-goog-api-key: _______YOUR_API_KEY________",
-            "body": "{\n  \"systemInstruction\": {\n    \"parts\": [\n      {\n        \"text\": \"You are a strict categorization bot. You must respond with EXACTLY ONE WORD from this list: Political, Fraud, Survey, Marketing, or Valid. No explanations, no markdown, no punctuation.\"\n      }\n    ]\n  },\n  \"contents\": [\n    {\n      \"parts\": [\n        {\n          \"text\": \"Categorize this SMS message: {escape({sms})}\"\n        }\n      ]\n    }\n  ],\n  \"generationConfig\": {\n    \"temperature\": 0.0,\n    \"maxOutputTokens\": 150\n  }\n}",
-            "enableRetry": false,
-            "retryTimes": 0,
-            "retryDelayMs": 0
-        },
-        {
-            "type": "ParseQueryResult",
-            "negativeSig": "\"text\":\\s*\"(Political|Fraud|Survey|Marketing)",
-            "negativeFlags": 0,
-            "positiveSig": "\"text\":\\s*\"Valid",
-            "positiveFlags": 0,
-            "categorySig": "\"text\":\\s*\"([A-Za-z]+)",
-            "categoryFlags": 0,
-            "commentSig": "",
-            "commentFlags": 0,
-            "categoryMapping": ""
-        }
-    ],
-    "enabled": true
-}
-```
-3. Import the modified json into SpamBlocker:
-`Query API section -> New -> Import`
-
-#### [Block numbers from Maghreb](https://github.com/aj3423/SpamBlocker/issues/525)
-```
-^(\+|00)(212|213|216|218|222)\d+$
-```
-
-
-
-> [!IMPORTANT]
-> **Only useful if you reside OUTSIDE the Maghreb** and receive some spams from there.
-> Enable the `Raw Number` flag as in the screenshot below. _This should prevent issues with local numbers in their national format._
-
-<img width="300" alt="Image" src="https://github.com/user-attachments/assets/4ae45871-030b-4e06-aab0-1f04c634a506" />
-
-This RegEx matches those countries:
-| Country | Country Code |
-| :--- | :--- |
-| Algeria | +213 |
-| Libya | +218 |
-| Mauritania | +222 |
-| Morocco | +212 |
-| Tunisia | +216 |
-
-#### [Callfilter API request](https://github.com/aj3423/SpamBlocker/issues/343)
-```
-{
-    "id": 7,
-    "desc": "CallFilter",
-    "actions": [
-        {
-            "type": "ParseIncomingNumber",
-            "numberFilter": ".*"
-        },
-        {
-            "type": "HttpDownload",
-            "method": 0,
-            "url": "https://callfilter.app/{number}",
-            "header": "",
-            "body": ""
-        },
-        {
-            "type": "ParseQueryResult",
-            "negativeSig": "\\dx negative",
-            "negativeFlags": 5,
-            "positiveSig": "\\dx positive",
-            "positiveFlags": 5,
-            "categorySig": "Categories.*1x ([a-zA-Z0-9' ]+)</li>",
-            "categoryFlags": 1029
-        },
-        {
-            "type": "FilterSpamResult"
-        },
-        {
-            "type": "ImportToSpamDB",
-            "importReason": "Manually"
-        }
-    ],
-    "enabled": true
-}
-```
-
-#### [Tellows API Request](https://github.com/aj3423/SpamBlocker/issues/268)
-Use Tellows API (You can adjust the domain name to your country)
-
-```
-{
-	"id": 1,
-	"desc": "Tellows",
-	"actions": [
-	  {
-		"type": "ParseIncomingNumber",
-		"numberFilter": ".*"
-	  },
-	  {
-		"type": "HttpDownload",
-		"method": 0,
-		"url": "https://www.tellows.com/basic/num/%2B{cc}{domestic}?json=1",
-		"header": "",
-		"body": ""
-	  },
-	  {
-		"type": "ParseQueryResult",
-		"negativeSig": "\"score\":\"(7|8|9)\"",
-		"negativeFlags": 5,
-		"positiveSig": "\"score\":\"(1|2|3)\"",
-		"positiveFlags": 5,
-		"categorySig": "",
-		"categoryFlags": 5
-	  },
-	  {
-		"type": "FilterSpamResult"
-	  },
-	  {
-		"type": "ImportToSpamDB",
-		"importReason": "Manually"
-	  }
-	],
-	"enabled": true
-}
-```
-
 ## 🇮🇹 Italy
 #### [SIA (Chi le ha chiamato)](https://github.com/aj3423/SpamBlocker/issues/342)
 Based on the original French SIA workflow i converted it for make it work with italy numbers (Chi le ha chiamato)
@@ -615,3 +468,150 @@ Import this regex to block toll-free numbers.
 }
 ```
 The flag `Ignore Country Code` strips leading +, 1 and 0s automatically.
+
+## 🌐 INTERNATIONAL
+#### [Check SMS using Google Gemini](https://github.com/aj3423/SpamBlocker/issues/589)
+> [!WARNING]  
+> Charges will apply once the Gemini free tier quota is exceeded. This usually won't happen unless you get flooded with a massive number of messages
+
+Here is how to screen SMS messages using gemini flash 3.5 :
+
+1. Create API key: https://aistudio.google.com/app/api-keys
+2. Replace the `_______YOUR_API_KEY________` below with your key
+```json
+{
+    "type": "QueryApi",
+    "id": 1,
+    "desc": "Gemini AI",
+    "actions": [
+        {
+            "type": "InterceptSms"
+        },
+        {
+            "type": "HttpDownload",
+            "method": 1,
+            "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent",
+            "header": "Content-Type: application/json\nx-goog-api-key: _______YOUR_API_KEY________",
+            "body": "{\n  \"systemInstruction\": {\n    \"parts\": [\n      {\n        \"text\": \"You are a strict categorization bot. You must respond with EXACTLY ONE WORD from this list: Political, Fraud, Survey, Marketing, or Valid. No explanations, no markdown, no punctuation.\"\n      }\n    ]\n  },\n  \"contents\": [\n    {\n      \"parts\": [\n        {\n          \"text\": \"Categorize this SMS message: {escape({sms})}\"\n        }\n      ]\n    }\n  ],\n  \"generationConfig\": {\n    \"temperature\": 0.0,\n    \"maxOutputTokens\": 150\n  }\n}",
+            "enableRetry": false,
+            "retryTimes": 0,
+            "retryDelayMs": 0
+        },
+        {
+            "type": "ParseQueryResult",
+            "negativeSig": "\"text\":\\s*\"(Political|Fraud|Survey|Marketing)",
+            "negativeFlags": 0,
+            "positiveSig": "\"text\":\\s*\"Valid",
+            "positiveFlags": 0,
+            "categorySig": "\"text\":\\s*\"([A-Za-z]+)",
+            "categoryFlags": 0,
+            "commentSig": "",
+            "commentFlags": 0,
+            "categoryMapping": ""
+        }
+    ],
+    "enabled": true
+}
+```
+3. Import the modified json into SpamBlocker:
+`Query API section -> New -> Import`
+
+#### [Block numbers from Maghreb](https://github.com/aj3423/SpamBlocker/issues/525)
+```
+^(\+|00)(212|213|216|218|222)\d+$
+```
+
+
+
+> [!IMPORTANT]
+> **Only useful if you reside OUTSIDE the Maghreb** and receive some spams from there.
+> Enable the `Raw Number` flag as in the screenshot below. _This should prevent issues with local numbers in their national format._
+
+<img width="300" alt="Image" src="https://github.com/user-attachments/assets/4ae45871-030b-4e06-aab0-1f04c634a506" />
+
+This RegEx matches those countries:
+| Country | Country Code |
+| :--- | :--- |
+| Algeria | +213 |
+| Libya | +218 |
+| Mauritania | +222 |
+| Morocco | +212 |
+| Tunisia | +216 |
+
+#### [Callfilter API request](https://github.com/aj3423/SpamBlocker/issues/343)
+```
+{
+    "id": 7,
+    "desc": "CallFilter",
+    "actions": [
+        {
+            "type": "ParseIncomingNumber",
+            "numberFilter": ".*"
+        },
+        {
+            "type": "HttpDownload",
+            "method": 0,
+            "url": "https://callfilter.app/{number}",
+            "header": "",
+            "body": ""
+        },
+        {
+            "type": "ParseQueryResult",
+            "negativeSig": "\\dx negative",
+            "negativeFlags": 5,
+            "positiveSig": "\\dx positive",
+            "positiveFlags": 5,
+            "categorySig": "Categories.*1x ([a-zA-Z0-9' ]+)</li>",
+            "categoryFlags": 1029
+        },
+        {
+            "type": "FilterSpamResult"
+        },
+        {
+            "type": "ImportToSpamDB",
+            "importReason": "Manually"
+        }
+    ],
+    "enabled": true
+}
+```
+
+#### [Tellows API Request](https://github.com/aj3423/SpamBlocker/issues/268)
+Use Tellows API (You can adjust the domain name to your country)
+
+```
+{
+	"id": 1,
+	"desc": "Tellows",
+	"actions": [
+	  {
+		"type": "ParseIncomingNumber",
+		"numberFilter": ".*"
+	  },
+	  {
+		"type": "HttpDownload",
+		"method": 0,
+		"url": "https://www.tellows.com/basic/num/%2B{cc}{domestic}?json=1",
+		"header": "",
+		"body": ""
+	  },
+	  {
+		"type": "ParseQueryResult",
+		"negativeSig": "\"score\":\"(7|8|9)\"",
+		"negativeFlags": 5,
+		"positiveSig": "\"score\":\"(1|2|3)\"",
+		"positiveFlags": 5,
+		"categorySig": "",
+		"categoryFlags": 5
+	  },
+	  {
+		"type": "FilterSpamResult"
+	  },
+	  {
+		"type": "ImportToSpamDB",
+		"importReason": "Manually"
+	  }
+	],
+	"enabled": true
+}
+```
