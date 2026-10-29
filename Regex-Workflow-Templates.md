@@ -201,7 +201,7 @@ En ajoutant cette RegEx, tous ces numéros sont bloqués. Ils sont responsables 
 Source:  This [pdf](https://www.arcep.fr/uploads/tx_gsavis/22-1583.pdf) published by ARCEP.
 Jump to: Annexe N°1, Chapter 2.3.7 "Conditions spécifiques aux numéros polyvalents vérifiés", Page 23/65.
 
-## 🇬🇧 UK / 🌐 INTERNATIONAL
+## 🇬🇧 UK
 #### [IPQS / ipqualityscore.com](https://github.com/aj3423/SpamBlocker/issues/700)
 This specific setup is for UK numbers, but IPQS can do other countries too
 
