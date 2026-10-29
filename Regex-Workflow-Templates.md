@@ -576,7 +576,6 @@ This RegEx matches those countries:
 }
 ```
 
-## 🌐 INTERNATIONAL
 #### [Tellows API Request](https://github.com/aj3423/SpamBlocker/issues/268)
 Use Tellows API (You can adjust the domain name to your country)
 
