@@ -469,7 +469,7 @@ Import this regex to block toll-free numbers.
 ```
 The flag `Ignore Country Code` strips leading +, 1 and 0s automatically.
 
-## 🌐 INTERNATIONAL
+## 🌐 International
 #### [Check SMS using Google Gemini](https://github.com/aj3423/SpamBlocker/issues/589)
 > [!WARNING]  
 > Charges will apply once the Gemini free tier quota is exceeded. This usually won't happen unless you get flooded with a massive number of messages
@@ -576,6 +576,7 @@ This RegEx matches those countries:
 }
 ```
 
+## 🌐 INTERNATIONAL
 #### [Tellows API Request](https://github.com/aj3423/SpamBlocker/issues/268)
 Use Tellows API (You can adjust the domain name to your country)
 
